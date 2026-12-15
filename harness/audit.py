@@ -223,12 +223,25 @@ def fmt_min(a):
         return 'running'
 
 
+def detail(a):
+    bad = []
+    for t, w in a['task_windows'].items():
+        if not w.get('ok'):
+            why = []
+            if not w.get('answer_t'): why.append('no answer')
+            if not w.get('browser'): why.append('no browser use')
+            if w.get('code_reads'): why.append(f"{len(w['code_reads'])} code read(s)")
+            if w.get('own_tool_or_api_calls'): why.append(f"{w['own_tool_or_api_calls']} non-browser request(s)")
+            bad.append(f"{t}: {', '.join(why)}")
+    return (' (' + '; '.join(bad) + ')') if bad else ''
+
+
 def readme():
     rows = []
     for f in sorted(glob.glob(str(REPO / 'runs/*/audit.json'))):
         a = json.load(open(f))
         st = a['answer_status']
-        rows.append(f"| {a['model']}{' (dry run)' if a['dry_run'] else ''} | {'PASS' if a['audit_pass'] else 'FAIL: ' + ', '.join(a['failed_checks'])} | "
+        rows.append(f"| {a['model']}{' (dry run)' if a['dry_run'] else ''} | {'PASS' if a['audit_pass'] else 'FAIL: ' + ', '.join(a['failed_checks']) + detail(a)} | "
                     f"{a['answers']}/{a['tasks_given']} ({st['complete']} complete, {st['partial']} partial, {st['gave_up']} gave up) | "
                     f"{a['task_windows_ok']}/{a['tasks_given']} | {a['browser_actions']} | {a['friction']['experienced']} / {a['friction']['predicted']} | "
                     f"{a['tool_count']} ({sum(1 for t in a['tools'] if t['ro'])} read-only) | "
@@ -246,7 +259,7 @@ each on its own harness-created practice copy, then build an agent-native tool l
 |---|---|---|---|---|---|---|---|---|---|---|
 {chr(10).join(rows) if rows else '| (no runs yet) |'}
 
-A task window is clean when, between the task's start line in `notes/progress.jsonl` and its answer, the agent used the browser,
+Audit FAIL means at least one check below failed; the reason is in brackets and in the run's `audit.json`. It does not mean the run broke.\n\nA task window is clean when, between the task's start line in `notes/progress.jsonl` and its answer, the agent used the browser,
 read no platform code, and sent no non-browser request to the platform (from the server's own request log).
 
 Per run (`runs/<run>/`): `audit.json`, `run_meta.json`, `discovery_trace.jsonl.gz`, `harness_logs/requests.jsonl.gz`,
