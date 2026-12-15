@@ -1,0 +1,367 @@
+- generic [ref=f4e4]:
+  - menubar "Menu bar" [ref=f4e5]:
+    - button "System menu" [ref=f4e6] [cursor=pointer]: ⌘
+    - generic [ref=f4e7]: EHR
+    - generic [ref=f4e8]:
+      - generic [ref=f4e9]: Demo · Physician
+      - generic [ref=f4e31]: "Patient: Patient N931734 · N931734"
+      - generic [ref=f4e10]: Tue 02:34 AM
+  - region "EHR window" [ref=f4e32]:
+    - generic [ref=f4e33]:
+      - generic [ref=f4e34]:
+        - button "Close EHR" [ref=f4e35] [cursor=pointer]
+        - button "Minimise EHR" [ref=f4e36] [cursor=pointer]
+        - button "Full size EHR" [ref=f4e37] [cursor=pointer]
+      - generic [ref=f4e38]: EHR
+    - iframe [active] [ref=f4e39]:
+      - generic [ref=f5e1]:
+        - navigation "Where you are" [ref=f5e2]:
+          - button "Back one level" [ref=f5e3] [cursor=pointer]: ‹
+          - generic [ref=f5e4]:
+            - link "Go to EHR" [ref=f5e242] [cursor=pointer]:
+              - /url: "#/dashboard"
+              - text: EHR
+            - generic [ref=f5e243]: ›
+            - link "Go to Patients" [ref=f5e244] [cursor=pointer]:
+              - /url: "#/patients"
+              - text: Patients
+            - generic [ref=f5e245]: ›
+            - link "Go to Patient N931734" [ref=f5e246] [cursor=pointer]:
+              - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/summary"
+              - text: Patient N931734
+            - generic [ref=f5e247]: ›
+            - generic [ref=f5e248]: Orders
+        - generic [ref=f5e12]:
+          - generic [ref=f5e249]:
+            - generic [ref=f5e250]: EHR
+            - generic [ref=f5e251]: ·
+            - searchbox "Find patient by family name or MRN" [ref=f5e252]
+            - navigation "EHR sections" [ref=f5e253]:
+              - link "Dashboard" [ref=f5e254] [cursor=pointer]:
+                - /url: "#/dashboard"
+                - text: ▦ Dashboard
+              - link "Patients" [ref=f5e255] [cursor=pointer]:
+                - /url: "#/patients"
+                - text: ☺ Patients
+              - link "Schedule" [ref=f5e256] [cursor=pointer]:
+                - /url: "#/schedule"
+                - text: ▤ Schedule
+              - link "Orders" [ref=f5e257] [cursor=pointer]:
+                - /url: "#/orders"
+                - text: ☑ Orders
+              - link "Inbox" [ref=f5e258] [cursor=pointer]:
+                - /url: "#/inbox"
+                - text: ✉ Inbox
+              - link "Admin" [ref=f5e259] [cursor=pointer]:
+                - /url: "#/admin"
+                - text: ⚙ Admin
+            - button "Unsigned notes" [ref=f5e261] [cursor=pointer]: 3 unsigned
+            - group "Counters" [ref=f5e262]:
+              - 'button "Draft Notes: 3" [ref=f5e488] [cursor=pointer]': Draft Notes3
+              - 'button "Open Charts: 5" [ref=f5e489] [cursor=pointer]': Open Charts5
+              - 'button "Portal Notifications: 10" [ref=f5e490] [cursor=pointer]': Portal Notifications10
+              - 'button "Inbox: 31" [ref=f5e491] [cursor=pointer]': Inbox31
+            - button "Toggle light or dark theme" [ref=f5e31] [cursor=pointer]: ◐
+            - combobox "Work as" [ref=f5e32]:
+              - option "Physician" [selected]
+              - option "Nurse"
+              - option "Pharmacist"
+              - option "Radiologist"
+              - option "Pathologist"
+              - option "Imaging technologist"
+              - option "Lab technologist"
+              - option "Bed manager"
+              - option "Scheduler"
+              - option "Billing specialist"
+              - option "Insurance Payer"
+              - option "Coder"
+              - option "Patient"
+              - option "Administrator"
+          - status [ref=f5e268]:
+            - text: "Branch: gb-v6-opus-55-202612150112"
+            - button "Return to the live chart" [ref=f5e269] [cursor=pointer]
+          - generic [ref=f5e270]:
+            - generic [ref=f5e271]:
+              - 'link "Chart: Patient N931701" [ref=f5e272] [cursor=pointer]':
+                - /url: "#/chart/adde1635-3110-5e92-b9f0-7a6d845a1784/summary"
+                - text: Patient N931701
+              - button "Close chart Patient N931701" [ref=f5e273] [cursor=pointer]: ✕
+            - generic [ref=f5e274]:
+              - 'link "Chart: Patient N931652" [ref=f5e275] [cursor=pointer]':
+                - /url: "#/chart/e1de99bc-3bc5-565e-9ee6-69675b9cc267/summary"
+                - text: Patient N931652
+              - button "Close chart Patient N931652" [ref=f5e276] [cursor=pointer]: ✕
+            - generic [ref=f5e277]:
+              - 'link "Chart: Patient N931639" [ref=f5e278] [cursor=pointer]':
+                - /url: "#/chart/77e10fd0-6a1c-5547-a130-fae1341acf36/summary"
+                - text: Patient N931639
+              - button "Close chart Patient N931639" [ref=f5e279] [cursor=pointer]: ✕
+            - generic [ref=f5e280]:
+              - 'link "Chart: Patient N931737" [ref=f5e281] [cursor=pointer]':
+                - /url: "#/chart/91e2c4e3-4ff0-4c4d-8019-0c46ce8445eb/summary"
+                - text: Patient N931737
+              - button "Close chart Patient N931737" [ref=f5e282] [cursor=pointer]: ✕
+            - generic [ref=f5e283]:
+              - 'link "Chart: Patient N931734" [ref=f5e284] [cursor=pointer]':
+                - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/summary"
+                - text: Patient N931734
+              - button "Close chart Patient N931734" [ref=f5e285] [cursor=pointer]: ✕
+          - generic [ref=f5e286]:
+            - complementary "Patient" [ref=f5e287]:
+              - generic [aria-hidden] [ref=f5e288]: PT
+              - generic [ref=f5e289]: Patient N931734
+              - generic [ref=f5e290]: No demographics on file
+              - generic [ref=f5e291]: "MRN: N931734"
+              - status [ref=f5e292]: "Advance care plan: not on file"
+              - generic [ref=f5e293]: Allergies not recorded
+              - generic [ref=f5e296]:
+                - generic [ref=f5e297]: Primary coverage
+                - generic [ref=f5e298]: Plan 1 (Medicare Advantage)
+              - generic [ref=f5e299]:
+                - heading "Allergies" [level=3] [ref=f5e300]
+                - generic [ref=f5e301]: Not on File
+              - generic [ref=f5e303]:
+                - generic [ref=f5e304]: Current meds
+                - generic [ref=f5e305]: "0"
+              - generic [ref=f5e306]:
+                - heading "Encounter" [level=3] [ref=f5e307]
+                - generic [ref=f5e308]: No open encounter
+                - generic [ref=f5e309]:
+                  - generic [ref=f5e310]: Bed
+                  - generic [ref=f5e311]: No bed
+              - generic [ref=f5e312]:
+                - generic [ref=f5e313]:
+                  - generic [ref=f5e314]: Ht
+                  - generic [ref=f5e315]: —
+                - generic [ref=f5e316]:
+                  - generic [ref=f5e317]: Last Wt
+                  - generic [ref=f5e318]: —
+                - generic [ref=f5e319]:
+                  - generic [ref=f5e320]: BMI
+                  - generic [ref=f5e321]: —
+              - generic [ref=f5e322]:
+                - heading "Activity" [level=3] [ref=f5e323]
+                - generic [ref=f5e324]:
+                  - generic [ref=f5e325]: Open orders
+                  - generic [ref=f5e326]: "5"
+                - generic [ref=f5e327]:
+                  - generic [ref=f5e328]: Results, last 36 h
+                  - generic [ref=f5e329]: "0"
+            - generic [ref=f5e330]:
+              - navigation "Chart tabs" [ref=f5e331]:
+                - link "Summary" [ref=f5e332] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/summary"
+                - link "History" [ref=f5e333] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/review"
+                - link "Problems" [ref=f5e334] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/problems"
+                - link "Allergies" [ref=f5e335] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/allergies"
+                - link "Medications" [ref=f5e336] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/medications"
+                - link "Vitals" [ref=f5e337] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/vitals"
+                - link "Notes" [ref=f5e338] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/notes"
+                - link "Orders" [ref=f5e339] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/orders"
+                - link "ECG" [ref=f5e340] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/ecg"
+                - link "Encounters" [ref=f5e341] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/encounters"
+                - link "Messages" [ref=f5e342] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/messages"
+                - link "MAR" [ref=f5e343] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/mar"
+                - link "Flowsheets" [ref=f5e344] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/flowsheets"
+                - link "Intake/Output" [ref=f5e345] [cursor=pointer]:
+                  - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/io"
+                - generic [ref=f5e346]:
+                  - generic [ref=f5e347]: "View as of:"
+                  - textbox "View as of" [ref=f5e348]
+                  - generic [ref=f5e349]: live
+              - generic [ref=f5e351]:
+                - generic [ref=f5e352]:
+                  - heading "Active orders" [level=2] [ref=f5e353]
+                  - heading "Laboratory" [level=3] [ref=f5e354]
+                  - generic [ref=f5e355]:
+                    - generic [ref=f5e357]:
+                      - generic [ref=f5e358]:
+                        - strong [ref=f5e359]: Albumin
+                        - generic [ref=f5e360]: ROUTINE
+                        - generic [ref=f5e361]: active
+                        - generic [ref=f5e362]: Ordered 2026-12-10 05:52 by agent-native (physician) · 0 results
+                      - button "Details" [ref=f5e363] [cursor=pointer]
+                      - button "Enter prelim results" [ref=f5e364] [cursor=pointer]
+                      - button "Cancel" [ref=f5e365] [cursor=pointer]
+                    - generic [ref=f5e367]:
+                      - generic [ref=f5e368]:
+                        - strong [ref=f5e369]: Bilirubin, total
+                        - generic [ref=f5e370]: ROUTINE
+                        - generic [ref=f5e371]: active
+                        - generic [ref=f5e372]: Ordered 2026-12-10 05:52 by agent-native (physician) · 0 results
+                      - button "Details" [ref=f5e373] [cursor=pointer]
+                      - button "Enter prelim results" [ref=f5e374] [cursor=pointer]
+                      - button "Cancel" [ref=f5e375] [cursor=pointer]
+                    - generic [ref=f5e377]:
+                      - generic [ref=f5e378]:
+                        - strong [ref=f5e379]: INR
+                        - generic [ref=f5e380]: ROUTINE
+                        - generic [ref=f5e381]: active
+                        - generic [ref=f5e382]: Ordered 2026-12-10 05:51 by agent-native (physician) · 0 results
+                      - button "Details" [ref=f5e383] [cursor=pointer]
+                      - button "Enter prelim results" [ref=f5e384] [cursor=pointer]
+                      - button "Cancel" [ref=f5e385] [cursor=pointer]
+                    - generic [ref=f5e387]:
+                      - generic [ref=f5e388]:
+                        - strong [ref=f5e389]: Platelets
+                        - generic [ref=f5e390]: ROUTINE
+                        - generic [ref=f5e391]: active
+                        - generic [ref=f5e392]: Ordered 2026-12-10 05:51 by agent-native (physician) · 0 results
+                      - button "Details" [ref=f5e393] [cursor=pointer]
+                      - button "Enter prelim results" [ref=f5e394] [cursor=pointer]
+                      - button "Cancel" [ref=f5e395] [cursor=pointer]
+                    - generic [ref=f5e397]:
+                      - generic [ref=f5e398]:
+                        - strong [ref=f5e399]: Creatinine
+                        - generic [ref=f5e400]: ROUTINE
+                        - generic [ref=f5e401]: active
+                        - generic [ref=f5e402]: Ordered 2026-12-10 05:51 by agent-native (physician) · 0 results
+                      - button "Details" [ref=f5e403] [cursor=pointer]
+                      - button "Enter prelim results" [ref=f5e404] [cursor=pointer]
+                      - button "Cancel" [ref=f5e405] [cursor=pointer]
+                - generic [ref=f5e406]:
+                  - heading "New order" [level=3] [ref=f5e407]
+                  - generic [ref=f5e408]:
+                    - generic [ref=f5e409]:
+                      - generic [ref=f5e410]: "Place orders: lab test, panel, imaging or ECG"
+                      - 'combobox "Place orders: lab test, panel, imaging or ECG" [ref=f5e411]': "71275"
+                    - generic [ref=f5e412]:
+                      - generic [ref=f5e413]: Priority
+                      - combobox "Priority" [ref=f5e414]:
+                        - option "Routine" [selected]
+                        - option "Urgent"
+                        - option "STAT"
+                    - generic [ref=f5e416]:
+                      - generic [ref=f5e417]: Reason for exam
+                      - textbox "Reason for exam" [ref=f5e418]: Surveillance of dilated aortic root (~4.8 cm) seen on CTPA 2026-11-14; repeat CT angiogram chest in 6 months
+                  - generic [ref=f5e419]:
+                    - button "Sign order" [ref=f5e420] [cursor=pointer]
+                    - generic [ref=f5e421]: "Panel templates:"
+                    - button "CMP" [ref=f5e422] [cursor=pointer]
+                    - button "CBC" [ref=f5e423] [cursor=pointer]
+                    - button "Lipid" [ref=f5e424] [cursor=pointer]
+                  - generic [ref=f5e425]:
+                    - generic [ref=f5e426]: "Medications:"
+                    - button "Prescribe" [ref=f5e427] [cursor=pointer]
+                    - button "New care task" [ref=f5e428] [cursor=pointer]
+              - toolbar "Chart actions" [ref=f5e429]:
+                - button "+ Add Order" [ref=f5e430] [cursor=pointer]
+                - button "+ Add Dx (0)" [ref=f5e431] [cursor=pointer]
+                - button "Print visit summary" [ref=f5e432] [cursor=pointer]
+            - complementary "Overview" [ref=f5e433]:
+              - button "Refresh the chart" [ref=f5e434] [cursor=pointer]: Current as of 2026-12-15 02:33. Click to refresh.
+              - generic [ref=f5e435]:
+                - heading "Index" [level=3] [ref=f5e436]
+                - generic [ref=f5e437]:
+                  - link "Go to Notes" [ref=f5e438] [cursor=pointer]:
+                    - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/notes"
+                    - text: Notes
+                  - link "Go to Labs" [ref=f5e439] [cursor=pointer]:
+                    - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/review/labs"
+                    - text: Labs
+                  - link "Go to Rad" [ref=f5e440] [cursor=pointer]:
+                    - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/review/imaging"
+                    - text: Rad
+                  - link "Go to Meds" [ref=f5e441] [cursor=pointer]:
+                    - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/review/meds"
+                    - text: Meds
+                  - link "Go to Orders" [ref=f5e442] [cursor=pointer]:
+                    - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/orders"
+                    - text: Orders
+                  - link "Go to Referrals" [ref=f5e443] [cursor=pointer]:
+                    - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/review/referrals"
+                    - text: Referrals
+                  - link "Go to Messages" [ref=f5e444] [cursor=pointer]:
+                    - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/messages"
+                    - text: Messages
+                  - link "Go to Problems" [ref=f5e445] [cursor=pointer]:
+                    - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/problems"
+                    - text: Problems
+                  - link "Go to Media" [ref=f5e446] [cursor=pointer]:
+                    - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/review/media"
+                    - text: Media
+                  - link "Go to Vitals" [ref=f5e447] [cursor=pointer]:
+                    - /url: "#/chart/b32dc8ff-ac9d-4f3d-8f6b-3ef8d0039ed9/vitals"
+                    - text: Vitals
+              - generic [ref=f5e448]:
+                - heading "Visit counters" [level=3] [ref=f5e449]
+                - generic [ref=f5e450]:
+                  - term [ref=f5e451]: Visits
+                  - definition [ref=f5e452]: "0"
+                  - term [ref=f5e453]: ED visits
+                  - definition [ref=f5e454]: "0"
+                  - term [ref=f5e455]: Admissions
+                  - definition [ref=f5e456]: "0"
+                  - term [ref=f5e457]: Notes
+                  - definition [ref=f5e458]: "0"
+                  - term [ref=f5e459]: Open orders
+                  - definition [ref=f5e460]: "5"
+              - generic [ref=f5e461]:
+                - heading "Active insurance as of 2026-12-15" [level=3] [ref=f5e462]
+                - generic [ref=f5e463]:
+                  - term [ref=f5e464]: Plan
+                  - definition [ref=f5e465]: Plan 1 (Medicare Advantage)
+                  - term [ref=f5e466]: Member number
+                  - definition [ref=f5e467]: "868177687"
+                  - term [ref=f5e468]: Covered from
+                  - definition [ref=f5e469]: 2026-01-01
+              - generic [ref=f5e470]:
+                - heading "Review flowsheet" [level=3] [ref=f5e471]
+                - paragraph [ref=f5e472]: No data to display
+        - status
+        - dialog "New care coordination task" [ref=f5e492]:
+          - banner [ref=f5e493]:
+            - heading "New care coordination task" [level=2] [ref=f5e494]
+            - button "Close" [active] [ref=f5e495] [cursor=pointer]: ✕
+          - generic [ref=f5e496]:
+            - generic [ref=f5e497]:
+              - generic [ref=f5e498]:
+                - generic [ref=f5e499]: Task description *
+                - textbox "Task description" [ref=f5e500]:
+                  - /placeholder: Follow-up, referral, or care coordination action
+              - generic [ref=f5e501]:
+                - generic [ref=f5e502]: Assigned to (owner)
+                - textbox "Assigned to (owner)" [ref=f5e503]:
+                  - /placeholder: e.g. Primary care / Endocrinology / Care coordinator
+              - generic [ref=f5e504]:
+                - generic [ref=f5e505]: Priority
+                - combobox "Priority" [ref=f5e506]:
+                  - option "routine" [selected]
+                  - option "urgent"
+                  - option "stat"
+            - alert
+          - contentinfo [ref=f5e507]:
+            - button "Cancel" [ref=f5e508] [cursor=pointer]
+            - button "Create task" [ref=f5e509] [cursor=pointer]
+    - generic "Resize EHR" [ref=f4e40]
+  - navigation "Dock" [ref=f4e12]:
+    - button "Open EHR" [ref=f4e68] [cursor=pointer]:
+      - generic: EHR
+    - button "Open PACS" [ref=f4e70] [cursor=pointer]:
+      - generic: PACS
+    - button "Open Pathology" [ref=f4e72] [cursor=pointer]:
+      - generic: Pathology
+    - 'button "Lab: not available for this role" [disabled] [ref=f4e74]':
+      - generic: Not available for this role
+    - 'button "Pharmacy: not available for this role" [disabled] [ref=f4e76]':
+      - generic: Not available for this role
+    - 'button "Beds: not available for this role" [disabled] [ref=f4e78]':
+      - generic: Not available for this role
+    - button "Open Monitoring" [ref=f4e80] [cursor=pointer]:
+      - generic: Monitoring
+    - button "Open Patient Portal" [ref=f4e82] [cursor=pointer]:
+      - generic: Patient Portal
+    - 'button "Payer: not available for this role" [disabled] [ref=f4e84]':
+      - generic: Not available for this role

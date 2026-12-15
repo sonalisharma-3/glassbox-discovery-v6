@@ -1,0 +1,452 @@
+
+== a3a4778 2026-12-14 20:00:39 -0700 agent-native: imaging.film_context — per-film exact time, report state, medication doses in a window before it and last labs at or before it, with record ids
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md             |   7 ++
+ agent-native/tests/imaging_film_context.test.mjs   |  62 ++++++++++
+ server/agent-native/tools/imaging_film_context.mjs | 133 +++++++++++++++++++++
+ 3 files changed, 202 insertions(+)
+
+== 87b05b2 2026-12-14 19:56:10 -0700 agent-native: imaging.report_flags — accession-keyed report triage aid across patients: critical flag, quoted action/normal phrases, proposed bucket from a stated rule
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md             |  6 ++
+ agent-native/tests/imaging_report_flags.test.mjs   | 40 ++++++++++
+ server/agent-native/tools/imaging_report_flags.mjs | 85 ++++++++++++++++++++++
+ 3 files changed, 131 insertions(+)
+
+== ae62fa6 2026-12-14 19:54:15 -0700 agent-native: imaging.report_timeline — per-study report state (retracted kept apart), quoted finding/device mentions and changes vs the previous signed report, text only
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md         |  10 ++
+ agent-native/tests/imaging_timeline.test.mjs   |  45 +++++++++
+ server/agent-native/tools/imaging_timeline.mjs | 124 +++++++++++++++++++++++++
+ 3 files changed, 179 insertions(+)
+
+== 723c62d 2026-12-14 19:51:04 -0700 agent-native: coding.diagnoses_by_encounter — codes on encounters in a period, ICD-9/ICD-10 kept apart, roll-up via the platform map or a caller table, missing map stated
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md          |  9 +++
+ agent-native/tests/coding_encounters.test.mjs   | 44 ++++++++++++
+ server/agent-native/tools/coding_encounters.mjs | 89 +++++++++++++++++++++++++
+ 3 files changed, 142 insertions(+)
+
+== 797236a 2026-12-14 19:48:37 -0700 agent-native: conditions.find_across_patients — labelled, system-pinned diagnosis-code search over an MRN range with record ids and unfiled draft case text
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md          |  7 +++
+ agent-native/tests/conditions_cohort.test.mjs   | 37 ++++++++++++
+ server/agent-native/tools/conditions_cohort.mjs | 77 +++++++++++++++++++++++++
+ 3 files changed, 121 insertions(+)
+
+== 8f6d16d 2026-12-14 19:44:12 -0700 agent-native: research.prescreen_cohort — ED-anchored rule pre-screen over an MRN range with met / not met / not documented per criterion, evidence ids, near-misses, nothing sent
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md           |  13 ++
+ agent-native/tests/research_prescreen.test.mjs   |  57 +++++++++
+ server/agent-native/tools/research_prescreen.mjs | 148 +++++++++++++++++++++++
+ 3 files changed, 218 insertions(+)
+
+== 3901eb6 2026-12-14 19:39:02 -0700 agent-native: orders.search_catalogue — exact picker labels for problems/orders, or a plain "not in the catalogue" with nearest entries
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md         |  7 +++
+ agent-native/tests/orders_catalogue.test.mjs   | 42 +++++++++++++
+ server/agent-native/tools/orders_catalogue.mjs | 86 ++++++++++++++++++++++++++
+ 3 files changed, 135 insertions(+)
+
+== 0bf5422 2026-12-14 19:31:20 -0700 agent-native: payer.policy_check — not_documented list, labs_to_order, Cockcroft-Gault from chart inputs with missing inputs named, coded liver/bleeding conditions
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md     |  6 +++++
+ agent-native/tests/payer_policy.test.mjs   | 14 +++++++++++
+ server/agent-native/tools/payer_policy.mjs | 37 +++++++++++++++++++++++++++++-
+ 3 files changed, 56 insertions(+), 1 deletion(-)
+
+== ff037fd 2026-12-14 19:27:59 -0700 agent-native: billing.estimate_cost_share — primary/secondary/patient split in COB order from the coverage card, every step shown, Medicaid no-balance-billing, draft message only
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md         |  6 ++
+ agent-native/tests/billing_estimate.test.mjs   | 28 +++++++++
+ server/agent-native/tools/billing_estimate.mjs | 86 ++++++++++++++++++++++++++
+ 3 files changed, 120 insertions(+)
+
+== bbcd3a0 2026-12-14 19:25:11 -0700 agent-native: payer.appeal_brief — denial, filing window and days left, appeals/letters on file, ED-to-admission chain with location names and both clocks
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md     |   9 +++
+ agent-native/tests/payer_appeal.test.mjs   |  37 +++++++++
+ server/agent-native/tools/payer_appeal.mjs | 120 +++++++++++++++++++++++++++++
+ 3 files changed, 166 insertions(+)
+
+== ec47670 2026-12-14 19:20:20 -0700 agent-native: payer.policy_check — plan, auth need and per-criterion chart evidence as of a date, with windows, computed TSAT, BP summary and attachable notes
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md     |  10 ++
+ agent-native/tests/payer_policy.test.mjs   |  70 +++++++++++++
+ server/agent-native/tools/payer_policy.mjs | 160 +++++++++++++++++++++++++++++
+ 3 files changed, 240 insertions(+)
+
+== 346db24 2026-12-14 19:08:59 -0700 agent-native: payer.auth_deadlines — prior-auth deadlines and open/decided state as of a reference time, with plan rules, clock events and decide order
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md        |  5 ++
+ agent-native/tests/payer_deadlines.test.mjs   | 44 +++++++++++++
+ server/agent-native/tools/payer_deadlines.mjs | 90 +++++++++++++++++++++++++++
+ 3 files changed, 139 insertions(+)
+
+== 66fd88f 2026-12-14 19:01:54 -0700 agent-native: pathology.slide_measurements — slide annotations with author/method, outline-recomputed areas and a stated-rule fragment summary
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md  |  5 ++
+ agent-native/tests/pathology.test.mjs   | 41 ++++++++++++++
+ server/agent-native/tools/pathology.mjs | 97 +++++++++++++++++++++++++++++++++
+ 3 files changed, 143 insertions(+)
+
+== 4183a6c 2026-12-14 18:58:59 -0700 agent-native: imaging.save_annotation — key-image arrow or length on a chosen image via the viewer's annotation path, dry run + confirm, refuses main
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md         |  5 ++
+ agent-native/tests/imaging_annotate.test.mjs   | 41 ++++++++++++++++
+ server/agent-native/tools/imaging_annotate.mjs | 65 ++++++++++++++++++++++++++
+ 3 files changed, 111 insertions(+)
+
+== 055d534 2026-12-14 18:55:49 -0700 agent-native: imaging.list_studies — studies with report status, signer provenance, critical flag, addenda and saved measurements
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md |   6 ++
+ agent-native/tests/imaging.test.mjs    |  50 ++++++++++++++++
+ server/agent-native/tools/imaging.mjs  | 103 +++++++++++++++++++++++++++++++++
+ 3 files changed, 159 insertions(+)
+
+== 601468b 2026-12-14 18:45:26 -0700 agent-native: meds.exposure_window — drugs administered in a window with formulary-code matching, first dose, duplicate-record and boundary notes
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md      |   5 ++
+ agent-native/tests/meds_exposure.test.mjs   |  35 +++++++++
+ server/agent-native/tools/labs.mjs          |   4 +-
+ server/agent-native/tools/meds_exposure.mjs | 110 ++++++++++++++++++++++++++++
+ server/agent-native/tools/scores.mjs        |   5 +-
+ 5 files changed, 156 insertions(+), 3 deletions(-)
+
+== 0e37d3a 2026-12-14 18:41:55 -0700 agent-native: scores.compute — CKD-EPI/ACR staging, KDIGO AKI and Child-Pugh with admission-level encounter model and full input provenance
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md |   9 ++
+ agent-native/tests/scores.test.mjs     |  65 +++++++++++++
+ server/agent-native/tools/scores.mjs   | 167 +++++++++++++++++++++++++++++++++
+ 3 files changed, 241 insertions(+)
+
+== d20f00b 2026-12-14 18:41:55 -0700 agent-native: conditions.find — coded diagnosis lookup with code systems, prefix/exact code filters and explicit absence
+
+ server/agent-native/tools/conditions.mjs | 60 ++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+== 3cb5842 2026-12-14 18:33:26 -0700 agent-native: labs.fluid_criteria — every pleural/ascitic sample with closest serum pairing, Light's criteria and SAAG
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md |   6 ++
+ agent-native/tests/fluids.test.mjs     |  52 +++++++++++++
+ server/agent-native/lib/record.mjs     |  11 +++
+ server/agent-native/tools/fluids.mjs   | 136 +++++++++++++++++++++++++++++++++
+ 4 files changed, 205 insertions(+)
+
+== 607fadf 2026-12-14 18:26:05 -0700 agent-native: labs.find_values + meds.find_administrations — whole-chart lab lookup with range, flag, specimen, anchor events
+
+ server/agent-native/tools/labs.mjs | 137 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 137 insertions(+)
+
+== 89ab1b5 2026-12-14 18:26:05 -0700 agent-native: patient.resolve — framework (router, MCP, Info page) and MRN resolution
+
+ agent-native/CHANGELOG-AGENT-NATIVE.md |  10 ++
+ agent-native/scripts/call.sh           |   4 +
+ agent-native/tests/helpers.mjs         |  34 +++++++
+ agent-native/tests/labs.test.mjs       |  51 ++++++++++
+ server/agent-native/index.mjs          | 146 ++++++++++++++++++++++++++++
+ server/agent-native/lib/client.mjs     |  51 ++++++++++
+ server/agent-native/lib/record.mjs     | 171 +++++++++++++++++++++++++++++++++
+ server/agent-native/tools/patient.mjs  |  31 ++++++
+ server/index.mjs                       |   1 +
+ 9 files changed, 499 insertions(+)
+
+== e3a4c33 2026-12-14 18:12:18 -0700 baseline: GUI-Health-Record (glass-box v6)
+
+ .dockerignore                                  |   22 +
+ .env.example                                   |   18 +
+ .gcloudignore                                  |   22 +
+ .gitignore                                     |   25 +
+ .npmrc                                         |    2 +
+ README.md                                      |   32 +
+ docs/API.md                                    |  129 +
+ docs/ARCHITECTURE.md                           |  106 +
+ docs/BEDS.md                                   |  100 +
+ docs/CDS-HOOKS.md                              |   46 +
+ docs/DATA.md                                   |  136 +
+ docs/DEPLOY-GCP.md                             |  139 +
+ docs/DEPLOY.md                                 |  115 +
+ docs/HL7V2.md                                  |   56 +
+ docs/INCIDENT-RUNBOOK.md                       |   52 +
+ docs/LAB.md                                    |   53 +
+ docs/LICENSES.md                               |   25 +
+ docs/NURSING.md                                |   59 +
+ docs/PATHOLOGY.md                              |   54 +
+ docs/PAYER.md                                  |  242 ++
+ docs/PHARMACY.md                               |   86 +
+ docs/RPM.md                                    |   43 +
+ docs/SECURITY.md                               |   53 +
+ docs/STANDARDS.md                              |   77 +
+ docs/VIEWER.md                                 |   36 +
+ firebase.json                                  |    8 +
+ hosting-public/.gitkeep                        |    0
+ migrations/postgres/001_init.sql               |   52 +
+ migrations/postgres/004_whole_unit_delete.sql  |   13 +
+ migrations/postgres/005_care_cap.sql           |    3 +
+ migrations/sqlite/001_init.sql                 |   54 +
+ migrations/sqlite/004_whole_unit_delete.sql    |   12 +
+ migrations/sqlite/005_care_cap.sql             |    3 +
+ node_modules                                   |    1 +
+ package-lock.json                              | 2400 ++++++++++++
+ package.json                                   |   48 +
+ packages/dicom/src/dicom.js                    |  526 +++
+ packages/dicom/src/objects.js                  |  154 +
+ practice_tasks_20.json                         |  474 +++
+ scripts/check-payer-reference.mjs              |   32 +
+ scripts/check.mjs                              |   84 +
+ scripts/convert-mimic-cxr-db.py                |  103 +
+ scripts/copy-sqlite-to-postgres.mjs            |   57 +
+ scripts/db-backup.mjs                          |   52 +
+ scripts/db-migrate.mjs                         |   14 +
+ scripts/hash-password.mjs                      |   20 +
+ scripts/import.mjs                             |  164 +
+ scripts/install-check.mjs                      |   56 +
+ scripts/load-local-media.mjs                   |  143 +
+ scripts/sdc-sim.mjs                            |   15 +
+ scripts/session-secret.mjs                     |    4 +
+ scripts/setup.mjs                              |   35 +
+ scripts/storage-copy.mjs                       |   17 +
+ scripts/sync-shared.mjs                        |   18 +
+ scripts/vendor-entry/cornerstone.js            |    7 +
+ scripts/vendor-entry/node-shim.js              |   18 +
+ scripts/vendor-entry/openseadragon.js          |    4 +
+ scripts/vendor.mjs                             |   74 +
+ scripts/xca-peer.mjs                           |    9 +
+ server/cluster.mjs                             |   20 +
+ server/db/index.mjs                            |   76 +
+ server/db/postgres.mjs                         |   54 +
+ server/db/sqlite.mjs                           |   77 +
+ server/dimse/gateway.py                        |  279 ++
+ server/dimse/requirements.txt                  |    2 +
+ server/index.mjs                               |  468 +++
+ server/lib/accounts.mjs                        |  231 ++
+ server/lib/age.mjs                             |   50 +
+ server/lib/audit.mjs                           |   89 +
+ server/lib/beds-api.mjs                        |   75 +
+ server/lib/beds.mjs                            |  474 +++
+ server/lib/catalog.mjs                         |  316 ++
+ server/lib/cds.mjs                             |  208 +
+ server/lib/clinical-rules.mjs                  |  234 ++
+ server/lib/datasets.mjs                        |   87 +
+ server/lib/dicom.mjs                           |  226 ++
+ server/lib/dicomweb.mjs                        |  278 ++
+ server/lib/dimse-api.mjs                       |   59 +
+ server/lib/ecg-api.mjs                         |   96 +
+ server/lib/ecg.mjs                             |  111 +
+ server/lib/ehr-api.mjs                         |  140 +
+ server/lib/fhir-api.mjs                        |  509 +++
+ server/lib/hl7-bridge.mjs                      |  383 ++
+ server/lib/hl7v2.mjs                           |  113 +
+ server/lib/http.mjs                            |   91 +
+ server/lib/import-media.mjs                    |  162 +
+ server/lib/importer.mjs                        |  225 ++
+ server/lib/interop/bulk.mjs                    |   56 +
+ server/lib/interop/ccda.mjs                    |   79 +
+ server/lib/interop/consent.mjs                 |   51 +
+ server/lib/interop/ecg-export.mjs              |   63 +
+ server/lib/interop/index.mjs                   |   98 +
+ server/lib/interop/narrative.mjs               |   17 +
+ server/lib/interop/r5.mjs                      |   79 +
+ server/lib/interop/sdc-sim.mjs                 |   32 +
+ server/lib/interop/sdc.mjs                     |  110 +
+ server/lib/interop/smart.mjs                   |  139 +
+ server/lib/interop/subscriptions.mjs           |   65 +
+ server/lib/interop/terminology.mjs             |   70 +
+ server/lib/interop/udap.mjs                    |   80 +
+ server/lib/interop/v2.mjs                      |  119 +
+ server/lib/interop/xca-peer.mjs                |   26 +
+ server/lib/interop/xds.mjs                     |  158 +
+ server/lib/jpeg.mjs                            |  231 ++
+ server/lib/lab-api.mjs                         |  322 ++
+ server/lib/lab.mjs                             |  100 +
+ server/lib/news2.mjs                           |   76 +
+ server/lib/nursing-api.mjs                     |  261 ++
+ server/lib/nursing.mjs                         |  298 ++
+ server/lib/pacs-api.mjs                        |  245 ++
+ server/lib/pathology-analysis.mjs              |  268 ++
+ server/lib/pathology-api.mjs                   |  296 ++
+ server/lib/pathology.mjs                       |  109 +
+ server/lib/patient-messages.mjs                |   51 +
+ server/lib/patient-scope.mjs                   |   78 +
+ server/lib/payer/api.mjs                       |  141 +
+ server/lib/payer/auths.mjs                     |  224 ++
+ server/lib/payer/claims.mjs                    |  270 ++
+ server/lib/payer/clock.mjs                     |   50 +
+ server/lib/payer/common.mjs                    |   48 +
+ server/lib/payer/cql.mjs                       |   38 +
+ server/lib/payer/davinci-profiles.mjs          |  103 +
+ server/lib/payer/davinci.mjs                   |   97 +
+ server/lib/payer/import-reference.mjs          |  231 ++
+ server/lib/payer/operations.mjs                |  159 +
+ server/lib/payer/plans.mjs                     |  135 +
+ server/lib/payer/policies.mjs                  |   89 +
+ server/lib/payer/portal.mjs                    |  107 +
+ server/lib/payer/reference.mjs                 |  133 +
+ server/lib/payer/text.mjs                      |    2 +
+ server/lib/payer/x12.mjs                       |  177 +
+ server/lib/pharmacy-api.mjs                    |  448 +++
+ server/lib/pharmacy.mjs                        |  265 ++
+ server/lib/random.mjs                          |    2 +
+ server/lib/report-templates.mjs                |  103 +
+ server/lib/roles.mjs                           |  281 ++
+ server/lib/rpm-api.mjs                         |  241 ++
+ server/lib/rpm.mjs                             |  136 +
+ server/lib/safety-alerts.mjs                   |  123 +
+ server/lib/signin.mjs                          |  145 +
+ server/lib/slide-analysis.mjs                  |  305 ++
+ server/lib/slides.mjs                          |  275 ++
+ server/lib/state-machines.mjs                  |  356 ++
+ server/lib/storage.mjs                         |  172 +
+ server/lib/tiff.mjs                            |  209 +
+ server/lib/validate.mjs                        |   75 +
+ server/lib/wfdb.mjs                            |  138 +
+ server/package.json                            |   10 +
+ server/store.mjs                               |  425 ++
+ tests/accounts.mjs                             |  132 +
+ tests/age.mjs                                  |   74 +
+ tests/beds.mjs                                 |  354 ++
+ tests/cds-hooks.mjs                            |  125 +
+ tests/check.mjs                                |   73 +
+ tests/consent.mjs                              |   44 +
+ tests/davinci.mjs                              |   72 +
+ tests/dicom-roundtrip.mjs                      |  205 +
+ tests/dimse.mjs                                |   64 +
+ tests/dispense.mjs                             |  151 +
+ tests/e2e/apps-open.mjs                        |  250 ++
+ tests/e2e/beds.mjs                             |  291 ++
+ tests/e2e/cds.mjs                              |  109 +
+ tests/e2e/chart.mjs                            |  223 ++
+ tests/e2e/data.mjs                             |  113 +
+ tests/e2e/empty.mjs                            |   49 +
+ tests/e2e/hosted-signin.mjs                    |   69 +
+ tests/e2e/insurance.mjs                        |  119 +
+ tests/e2e/lab.mjs                              |  150 +
+ tests/e2e/nurse.mjs                            |  182 +
+ tests/e2e/pacs.mjs                             |  546 +++
+ tests/e2e/pathology.mjs                        |   73 +
+ tests/e2e/payer-portal.mjs                     |   98 +
+ tests/e2e/pharmacy.mjs                         |  320 ++
+ tests/e2e/roles.mjs                            |  134 +
+ tests/e2e/rpm.mjs                              |  134 +
+ tests/e2e/signin-page.mjs                      |   61 +
+ tests/e2e/signin.mjs                           |   95 +
+ tests/e2e/ui.mjs                               |  362 ++
+ tests/ecg-export.mjs                           |   26 +
+ tests/ecg-machine.mjs                          |   17 +
+ tests/ecg.mjs                                  |   49 +
+ tests/fhir-api.mjs                             |  181 +
+ tests/hl7-apply.mjs                            |   57 +
+ tests/import-datasets.mjs                      |  376 ++
+ tests/import.mjs                               |  132 +
+ tests/insurance.mjs                            |  118 +
+ tests/interop-fhir.mjs                         |  124 +
+ tests/interop-roundtrip.mjs                    |   98 +
+ tests/lab.mjs                                  |  160 +
+ tests/mar.mjs                                  |  198 +
+ tests/news2.mjs                                |   81 +
+ tests/no-startup-patients.mjs                  |   47 +
+ tests/nursing.mjs                              |  116 +
+ tests/pacs-viewer-maths.mjs                    |  191 +
+ tests/pacs.mjs                                 |  307 ++
+ tests/pathology.mjs                            |  100 +
+ tests/patient-messages.mjs                     |   33 +
+ tests/persistence.mjs                          |   83 +
+ tests/pharmacy.mjs                             |  358 ++
+ tests/qupath-geojson.mjs                       |   70 +
+ tests/report-templates.mjs                     |   50 +
+ tests/roles-detailed.mjs                       |  227 ++
+ tests/roles.mjs                                |   74 +
+ tests/rpm.mjs                                  |  123 +
+ tests/safety-alerts.mjs                        |  179 +
+ tests/sdc.mjs                                  |   51 +
+ tests/security.mjs                             |   70 +
+ tests/signin.mjs                               |  133 +
+ tests/slide-analysis.mjs                       |  152 +
+ tests/slides.mjs                               |  149 +
+ tests/state-machines.mjs                       |  251 ++
+ tests/storage.mjs                              |   71 +
+ tests/support/demo-login.mjs                   |    9 +
+ tests/support/detailed-roles.mjs               |    3 +
+ tests/support/dimse_scu.py                     |  100 +
+ tests/support/ecg-gen.mjs                      |  106 +
+ tests/support/helpers.mjs                      |  103 +
+ tests/support/names.mjs                        |   27 +
+ tests/support/perf-harness.mjs                 |   68 +
+ tests/support/phantom.mjs                      |   94 +
+ tests/support/slide-gen.mjs                    |   95 +
+ tests/time-machine.mjs                         |  162 +
+ tests/transactions.mjs                         |  125 +
+ tests/udap.mjs                                 |   67 +
+ tests/xds.mjs                                  |   65 +
+ web/beds/app.js                                |  181 +
+ web/beds/index.html                            |   41 +
+ web/desktop.js                                 |  334 ++
+ web/ehr/app.js                                 |  615 +++
+ web/ehr/chart.js                               |  847 ++++
+ web/ehr/ecg.js                                 |  169 +
+ web/ehr/index.html                             |   14 +
+ web/ehr/nursing.js                             |  228 ++
+ web/ehr/review.js                              |   63 +
+ web/index.html                                 |  165 +
+ web/lab/app.js                                 |  177 +
+ web/lab/index.html                             |   29 +
+ web/monitoring/app.js                          |  141 +
+ web/monitoring/index.html                      |   29 +
+ web/pacs/app.js                                |  684 ++++
+ web/pacs/hanging.js                            |   52 +
+ web/pacs/index.html                            |  193 +
+ web/pacs/measure.js                            |   71 +
+ web/pacs/segment.js                            |  111 +
+ web/pacs/viewer.js                             |  328 ++
+ web/pacs/viewer3d.js                           |  391 ++
+ web/pacs/workstation.js                        |  191 +
+ web/pathology/analysis-panel.js                |  175 +
+ web/pathology/app.js                           |  417 ++
+ web/pathology/index.html                       |  113 +
+ web/pathology/qupath.js                        |   91 +
+ web/pathology/viewer.js                        |  286 ++
+ web/payer/app.js                               |   34 +
+ web/payer/index.html                           |   53 +
+ web/payer/portal.js                            |  172 +
+ web/pharmacy/app.js                            |  202 +
+ web/pharmacy/index.html                        |   30 +
+ web/portal/app.js                              |  235 ++
+ web/portal/index.html                          |   14 +
+ web/shared/age.js                              |   50 +
+ web/shared/cds.js                              |   77 +
+ web/shared/context.js                          |   34 +
+ web/shared/dicom-objects.js                    |  154 +
+ web/shared/dicom.js                            |  526 +++
+ web/shared/fhir.js                             |  129 +
+ web/shared/icons/beds.svg                      |    1 +
+ web/shared/icons/ehr.svg                       |    1 +
+ web/shared/icons/lab.svg                       |    1 +
+ web/shared/icons/monitoring.svg                |    1 +
+ web/shared/icons/pacs.svg                      |    1 +
+ web/shared/icons/pathology.svg                 |    1 +
+ web/shared/icons/payer.svg                     |    1 +
+ web/shared/icons/pharmacy.svg                  |    1 +
+ web/shared/icons/portal.svg                    |    1 +
+ web/shared/insurance.js                        |  285 ++
+ web/shared/masks.js                            |   52 +
+ web/shared/report-templates.js                 |  103 +
+ web/shared/roles.js                            |  114 +
+ web/shared/slide-analysis.js                   |  305 ++
+ web/shared/splitter.js                         |   32 +
+ web/shared/ui.css                              |  266 ++
+ web/shared/ui.js                               |  399 ++
+ web/vendor/README.md                           |   23 +
+ web/vendor/codecs/charlswasm.wasm              |  Bin 0 -> 248014 bytes
+ web/vendor/codecs/charlswasm_decode.wasm       |  Bin 0 -> 145438 bytes
+ web/vendor/codecs/jpegxlwasm_decode.wasm       |  Bin 0 -> 1090788 bytes
+ web/vendor/codecs/jpegxlwasm_encode.wasm       |  Bin 0 -> 2550720 bytes
+ web/vendor/codecs/libjpegturbowasm.wasm        |  Bin 0 -> 448951 bytes
+ web/vendor/codecs/libjpegturbowasm_decode.wasm |  Bin 0 -> 180508 bytes
+ web/vendor/codecs/openjpegwasm.wasm            |  Bin 0 -> 372915 bytes
+ web/vendor/codecs/openjpegwasm_decode.wasm     |  Bin 0 -> 260334 bytes
+ web/vendor/codecs/openjphjs.wasm               |  Bin 0 -> 299948 bytes
+ web/vendor/computeWorker.js                    | 4714 ++++++++++++++++++++++
+ web/vendor/cornerstone.js                      | 4931 ++++++++++++++++++++++++
+ web/vendor/decodeImageFrameWorker.js           |    6 +
+ web/vendor/openseadragon.js                    |   74 +
+ 296 files changed, 50132 insertions(+)

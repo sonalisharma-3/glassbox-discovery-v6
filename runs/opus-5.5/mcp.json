@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "browser": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.86",
+        "--isolated",
+        "--init-script",
+        "/Users/sonali/Downloads/glassbox-discovery-v6/harness/gui-guard.js",
+        "--config",
+        "/Users/sonali/Downloads/glassbox-discovery-v6/runs/opus-5.5/playwright.json"
+      ]
+    }
+  }
+}

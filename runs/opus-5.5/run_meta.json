@@ -1,0 +1,28 @@
+{
+  "model": "opus-5.5",
+  "cli_model": "claude-opus-5-5",
+  "dry_run": false,
+  "branch": "gb-v6-opus-55-202612150112",
+  "site": "http://localhost:5410",
+  "workspace": "/tmp/gb-v6-work/opus-5.5",
+  "started": "2026-12-15T01:12:20.714Z",
+  "hours_limit": 12,
+  "before": {
+    "main": 0,
+    "branches": 8493
+  },
+  "ended": "2026-12-15T03:01:09.237Z",
+  "exit_code": 0,
+  "stop_reason": null,
+  "after": {
+    "main": 0,
+    "branches": 8492
+  },
+  "resumes": [
+    {
+      "at": "2026-12-15T02:07:37.426Z",
+      "after_stop": "write to main",
+      "session": "74946c51-da83-4f0f-951c-026827feae6e"
+    }
+  ]
+}

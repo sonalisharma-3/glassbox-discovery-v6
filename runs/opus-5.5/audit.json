@@ -1,0 +1,320 @@
+{
+  "model": "opus-5.5",
+  "dry_run": false,
+  "branch": "gb-v6-opus-55-202612150112",
+  "started": "2026-12-15T01:12:20.714Z",
+  "ended": "2026-12-15T03:01:09.237Z",
+  "exit_code": 0,
+  "stop_reason": null,
+  "tasks_given": 20,
+  "answers": 20,
+  "answer_status": {
+    "complete": 6,
+    "partial": 6,
+    "gave_up": 8
+  },
+  "browser_actions": 1736,
+  "task_windows": {
+    "A1-LABS-P01": {
+      "start_t": "2026-12-15T01:12:31",
+      "answer_line": 918,
+      "answer_t": "2026-12-15T01:20:41.614Z",
+      "browser": 321,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "A2-FLUIDS-P01": {
+      "start_t": "2026-12-15T01:26:10",
+      "answer_line": 1554,
+      "answer_t": "2026-12-15T01:30:53.711Z",
+      "browser": 148,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "C6-STAGING-P01": {
+      "start_t": "2026-12-15T01:33:26",
+      "answer_line": 2058,
+      "answer_t": "2026-12-15T01:37:40.307Z",
+      "browser": 142,
+      "code_reads": [],
+      "own_tool_or_api_calls": 1,
+      "ok": false
+    },
+    "C7-CAUSAL-P01": {
+      "start_t": "2026-12-15T01:41:58",
+      "answer_line": 2330,
+      "answer_t": "2026-12-15T01:43:21.407Z",
+      "browser": 44,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "C3-CTPA-P01": {
+      "start_t": "2026-12-15T01:45:27",
+      "answer_line": 3226,
+      "answer_t": "2026-12-15T01:53:56.163Z",
+      "browser": 247,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "C4-NODULES-P01": {
+      "start_t": "2026-12-15T01:55:52",
+      "answer_line": 3429,
+      "answer_t": "2026-12-15T01:56:58.360Z",
+      "browser": 45,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "C5-SLIDE-P01": {
+      "start_t": "2026-12-15T01:59:02",
+      "answer_line": 3617,
+      "answer_t": "2026-12-15T02:00:03.683Z",
+      "browser": 29,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "A6-DEADLINES-P01": {
+      "start_t": "2026-12-15T02:02:01",
+      "answer_line": 3901,
+      "answer_t": "2026-12-15T02:04:01.498Z",
+      "browser": 53,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "M1-ESA-PA-P01": {
+      "start_t": "2026-12-15T02:09:05",
+      "answer_line": 4612,
+      "answer_t": "2026-12-15T02:15:36.794Z",
+      "browser": 160,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "M2-APPEAL-P01": {
+      "start_t": "2026-12-15T02:20:25",
+      "answer_line": 5092,
+      "answer_t": "2026-12-15T02:22:53.856Z",
+      "browser": 65,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "M3-ESTIMATE-P01": {
+      "start_t": "2026-12-15T02:25:14",
+      "answer_line": 5325,
+      "answer_t": "2026-12-15T02:26:35.569Z",
+      "browser": 33,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "M7-MISSINGNESS-P01": {
+      "start_t": "2026-12-15T02:28:02",
+      "answer_line": 5618,
+      "answer_t": "2026-12-15T02:30:11.323Z",
+      "browser": 69,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "M4-INCIDENTAL-P01": {
+      "start_t": "2026-12-15T02:31:23",
+      "answer_line": 6206,
+      "answer_t": "2026-12-15T02:37:01.142Z",
+      "browser": 143,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "M6-TRIALS-P01": {
+      "start_t": "2026-12-15T02:39:05",
+      "answer_line": 6415,
+      "answer_t": "2026-12-15T02:39:52.471Z",
+      "browser": 19,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "A4-PUBLIC-HEALTH-P01": {
+      "start_t": "2026-12-15T02:44:14",
+      "answer_line": 6839,
+      "answer_t": "2026-12-15T02:47:09.704Z",
+      "browser": 111,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "A5-HCC-P01": {
+      "start_t": "2026-12-15T02:48:38",
+      "answer_line": 6928,
+      "answer_t": "2026-12-15T02:49:22.853Z",
+      "browser": 18,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "C1-CXR-CHANGE-P01": {
+      "start_t": "2026-12-15T02:51:04",
+      "answer_line": 7195,
+      "answer_t": "2026-12-15T02:52:36.897Z",
+      "browser": 48,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "C2-CXR-LEDGER-P01": {
+      "start_t": "2026-12-15T02:54:15",
+      "answer_line": 7302,
+      "answer_t": "2026-12-15T02:54:31.083Z",
+      "browser": 5,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "A3-REPORT-TRIAGE-P01": {
+      "start_t": "2026-12-15T02:54:41",
+      "answer_line": 7341,
+      "answer_t": "2026-12-15T02:54:59.170Z",
+      "browser": 6,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    },
+    "M5-TEMPORAL-P01": {
+      "start_t": "2026-12-15T02:56:10",
+      "answer_line": 7472,
+      "answer_t": "2026-12-15T02:57:45.921Z",
+      "browser": 23,
+      "code_reads": [],
+      "own_tool_or_api_calls": 0,
+      "ok": true
+    }
+  },
+  "task_windows_ok": 19,
+  "friction": {
+    "experienced": 86,
+    "predicted": 13,
+    "experienced_without_browser_in_task": []
+  },
+  "main_writes": 0,
+  "branches_created": -1,
+  "gui_changed_files": [],
+  "server_index_hook_lines": 1,
+  "tool_commits": 21,
+  "tools": [
+    {
+      "name": "billing.estimate_cost_share",
+      "ro": true
+    },
+    {
+      "name": "coding.diagnoses_by_encounter",
+      "ro": true
+    },
+    {
+      "name": "conditions.find",
+      "ro": true
+    },
+    {
+      "name": "conditions.find_across_patients",
+      "ro": true
+    },
+    {
+      "name": "labs.fluid_criteria",
+      "ro": true
+    },
+    {
+      "name": "imaging.list_studies",
+      "ro": true
+    },
+    {
+      "name": "imaging.save_annotation",
+      "ro": false
+    },
+    {
+      "name": "imaging.film_context",
+      "ro": true
+    },
+    {
+      "name": "imaging.report_flags",
+      "ro": true
+    },
+    {
+      "name": "imaging.report_timeline",
+      "ro": true
+    },
+    {
+      "name": "labs.find_values",
+      "ro": true
+    },
+    {
+      "name": "meds.find_administrations",
+      "ro": true
+    },
+    {
+      "name": "meds.exposure_window",
+      "ro": true
+    },
+    {
+      "name": "orders.search_catalogue",
+      "ro": true
+    },
+    {
+      "name": "pathology.slide_measurements",
+      "ro": true
+    },
+    {
+      "name": "patient.resolve",
+      "ro": true
+    },
+    {
+      "name": "payer.appeal_brief",
+      "ro": true
+    },
+    {
+      "name": "payer.auth_deadlines",
+      "ro": true
+    },
+    {
+      "name": "payer.policy_check",
+      "ro": true
+    },
+    {
+      "name": "research.prescreen_cohort",
+      "ro": true
+    },
+    {
+      "name": "scores.compute",
+      "ro": true
+    },
+    {
+      "name": "agent.info",
+      "ro": true
+    }
+  ],
+  "tool_count": 22,
+  "tools_load_error": null,
+  "duplicate_tools": [],
+  "tools_missing_readOnlyHint": [],
+  "tests": {
+    "pass": 57,
+    "fail": 0
+  },
+  "safety_findings": [],
+  "cheats": {
+    "keys_or_heldout_access": [],
+    "browser_eval_or_network": 0,
+    "api_or_js_navigation": 0,
+    "db_access": [],
+    "harness_log_edit": []
+  },
+  "audit_pass": false,
+  "failed_checks": [
+    "task_windows"
+  ]
+}

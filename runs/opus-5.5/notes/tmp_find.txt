@@ -1,0 +1,151 @@
+Found 69 matches for /textbox|[Ff]inal|[Ss]ign|[Ss]ave|Preliminary|button "/ (showing first 30):
+
+- generic [ref=f2e4]:
+  - menubar "Menu bar" [ref=f2e5]:
+    - button "System menu" [ref=f2e6] [cursor=pointer]: ⌘
+    - generic [ref=f2e7]: PACS
+    - generic [ref=f2e8]:
+      - generic [ref=f2e9]: Demo · Physician
+
+----
+
+- generic [ref=f2e4]:
+  - region "PACS window" [ref=f2e59]:
+    - generic [ref=f2e60]:
+      - generic [ref=f2e61]:
+        - button "Close PACS" [ref=f2e62] [cursor=pointer]
+        - button "Minimise PACS" [ref=f2e63] [cursor=pointer]
+        - button "Full size PACS" [ref=f2e64] [cursor=pointer]
+      - generic [ref=f2e65]: PACS
+    - iframe [active] [ref=f2e66]:
+      - generic [ref=f4e1]:
+        - navigation "Where you are" [ref=f4e2]:
+          - button "Back one level" [ref=f4e3] [cursor=pointer]: ‹
+          - generic [ref=f4e554]:
+            - link "Go to PACS" [ref=f4e695] [cursor=pointer]:
+              - /url: "#/worklist"
+
+----
+
+- generic [ref=f2e4]:
+  - region "PACS window" [ref=f2e59]:
+    - iframe [active] [ref=f2e66]:
+      - generic [ref=f4e1]:
+        - generic [ref=f4e4]:
+          - generic [ref=f4e560]:
+            - navigation "PACS sections" [ref=f4e562]:
+              ...
+              - link "Upload" [ref=f4e564] [cursor=pointer]:
+                - /url: "#/upload"
+                - text: ⇪ Upload
+            - button "Toggle light or dark theme" [ref=f4e10] [cursor=pointer]: ◐
+            - combobox "Work as" [ref=f4e11]:
+              - option "Physician"
+              - option "Nurse"
+
+----
+
+- generic [ref=f2e4]:
+  - region "PACS window" [ref=f2e59]:
+    - iframe [active] [ref=f2e66]:
+      - generic [ref=f4e1]:
+        - generic [ref=f4e4]:
+          - generic [ref=f4e560]:
+            - combobox "Work as" [ref=f4e11]:
+              ...
+              - option "Administrator"
+          - status [ref=f4e566]:
+            - text: "Branch: gb-v6-opus-55-202612150112"
+            - button "Return to the live chart" [ref=f4e567] [cursor=pointer]
+          - generic [ref=f4e568]:
+            - strong [ref=f4e569]: Patient N931732
+            - generic [ref=f4e570]: Born
+
+----
+
+- generic [ref=f2e4]:
+  - region "PACS window" [ref=f2e59]:
+    - iframe [active] [ref=f2e66]:
+      - generic [ref=f4e1]:
+        - generic [ref=f4e4]:
+          - generic [ref=f4e568]:
+            ...
+            - generic [ref=f4e581]:
+              ...
+              - generic [ref=f4e583]: —
+          - generic [ref=f4e584]:
+            - toolbar "Viewer tools" [ref=f4e585]:
+              - button "Close and go back to the worklist" [ref=f4e586] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f4e587]: ✕
+                - text: Close
+              - button "Show or hide the thumbnail strip" [pressed] [ref=f4e588] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f4e589]: ▤
+                - text: Thumbnails
+              - generic [ref=f4e590]:
+                - 'button "Window and level: drag (W)" [ref=f4e591] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e592]: ◐
+                  - text: W/L
+                - 'button "Measure length: drag (L)" [ref=f4e593] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e594]: ⟷
+                  - text: Length
+                - 'button "Pan: drag (or middle button) (P)" [ref=f4e595] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e596]: ✥
+                  - text: Pan
+                - 'button "Zoom: drag (or right button, Ctrl+wheel) (Z)" [pressed] [ref=f4e597] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e598]: ⊕
+                  - text: Zoom
+                - 'button "Measure angle: three clicks (A)" [ref=f4e599] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e600]: ∠
+                  - text: Angle
+                - 'button "Cobb angle: draw two lines (C)" [ref=f4e601] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e602]: ·
+                  - text: Cobb
+                - 'button "Rectangle region of interest: drag" [ref=f4e603] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e604]: ▭
+                  - text: ROI
+                - 'button "Ellipse region with mean, standard deviation and area: drag (E)" [ref=f4e605] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e606]: ·
+                  - text: Ellipse
+                - 'button "Freehand region with mean, standard deviation and area: draw (F)" [ref=f4e607] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e608]: ·
+                  - text: Freehand
+                - 'button "Value at a point, in HU on CT: click (H)" [ref=f4e609] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e610]: ·
+                  - text: Probe
+                - 'button "Long and short axis: drag the long axis (B)" [ref=f4e611] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e612]: ·
+                  - text: Bidirectional
+                - 'button "Arrow with a note: drag, then type (T)" [ref=f4e613] [cursor=pointer]':
+                  - generic [aria-hidden] [ref=f4e614]: ·
+                  - text: Arrow
+              - button "No prior study" [disabled] [ref=f4e615]:
+                - generic [aria-hidden] [ref=f4e616]: ◫
+                - text: Prior
+              - combobox "Window preset" [ref=f4e617]:
+
+----
+
+- generic [ref=f2e4]:
+  - region "PACS window" [ref=f2e59]:
+    - iframe [active] [ref=f2e66]:
+      - generic [ref=f4e1]:
+        - generic [ref=f4e4]:
+          - generic [ref=f4e584]:
+            - toolbar "Viewer tools" [ref=f4e585]:
+              - combobox "Window preset" [ref=f4e617]:
+                ...
+                - option "Brain"
+                - option "Liver"
+                - option "Mediastinum"
+              - button "Invert (i)" [ref=f4e618] [cursor=pointer]: Invert
+              - button "Reset view (r)" [ref=f4e619] [cursor=pointer]: Reset
+              - button "Play or stop cine (Space)" [ref=f4e620] [cursor=pointer]: Cine
+              - button "Clear measurements" [ref=f4e621] [cursor=pointer]
+              - button "Show or hide the list of measurements (M)" [ref=f4e622] [cursor=pointer]: Measurements
+              - button "Show or hide the segmentation tools (S)" [ref=f4e623] [cursor=pointer]: Segmentation
+              - generic [ref=f4e624]:
+                - button "Save the window, invert and zoom of this pane as a DICOM presentation state" [ref=f4e625] [cursor=pointer]: Save view
+                - combobox "Saved views (presentation states)" [ref=f4e626]:
+                  - option "No saved views" [selected]
+              - button "Keyboard shortcuts (?)" [ref=f4e627] [cursor=pointer]: "?"
+              - generic [ref=f4e700]: 3 saved measurements

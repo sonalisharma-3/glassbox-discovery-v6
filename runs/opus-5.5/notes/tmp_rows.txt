@@ -1,0 +1,751 @@
+ | "Upcoming" 
+ | "2148-02-04"  | "Lab"  |  | 'cell "H: 0" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Urea Nitrogen: 68 mg/dL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Bicarbonate: 27 mEq/L" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Creatinine: 2.2 mg/dL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "L: 7" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Magnesium: 2.1 mg/dL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Phosphate: 5.3 mg/dL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Glucose: 79 mg/dL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Calcium, Total: 7.6 mg/dL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "PTT: 28 sec" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "INR(PT): 1" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "PT: 10.6 sec" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Sodium: 136 mEq/L" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Potassium: 3.7 mEq/L" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Chloride: 96 mEq/L" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Anion Gap: 13 mEq/L" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Hematocrit: 27.5 %" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Hemoglobin: 8.7 g/dL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "MCH: 29.5 pg" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "MCHC: 31.6 g/dL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "RDW-SD: 59.9 fL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Platelet Count: 313 K/uL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "White Blood Cells: 11.9 K/uL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "RDW: 18.4 %" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "Red Blood Cells: 2.95 m/uL" ' |  | 
+ | "2148-02-04"  | "Lab"  |  | 'cell "MCV: 93 fL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | "VANCOMYCIN:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "AMPICILLIN:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "PENICILLIN G:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "LINEZOLID:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "DAPTOMYCIN:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Urine Appearance: Cloudy*." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Blood: SM*." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Yeast: FEW" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Creatinine, Urine: 58 mg/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Urea Nitrogen, Urine: 220 mg/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Sodium, Urine: 38 mEq/L" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Length of Urine Collection: RANDOM." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Nitrite: NEG." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Urobilinogen: NEG." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "WBC Clumps: MANY*." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "pH: 5.5 units" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Ketone: NEG." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "WBC: >182*." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Specific Gravity: 1.015" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Protein: 30 mg/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Urine Color: Yellow." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Epithelial Cells: 0 #/hpf" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Bacteria: FEW*." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Glucose: NEG." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "RBC: 44 #/hpf" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Hyaline Casts: 4 #/lpf" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Bilirubin: NEG." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Leukocytes: LG." ' |  | 
+ | "2148-02-03"  | "Lab"  |  | "CEFEPIME:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "CEFTAZIDIME:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "CIPROFLOXACIN:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "LEVOFLOXACIN:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "PENICILLIN G:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "TRIMETHOPRIM/SULFA:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "VANCOMYCIN:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "AMPICILLIN:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "GENTAMICIN:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "TOBRAMYCIN:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "MEROPENEM:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "LINEZOLID:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | "AMPICILLIN/SULBACTAM:"  |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "White Blood Cells: 11.8 K/uL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "RDW: 18.4 %" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "MCV: 92 fL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "RDW-SD: 59.7 fL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "MCHC: 31 g/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Platelet Count: 349 K/uL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Red Blood Cells: 2.9 m/uL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "MCH: 28.6 pg" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Hemoglobin: 8.3 g/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Hematocrit: 26.8 %" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Bicarbonate: 26 mEq/L" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "H: 5" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Magnesium: 2.1 mg/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Urea Nitrogen: 67 mg/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Chloride: 97 mEq/L" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Calcium, Total: 8 mg/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Potassium: 4.4 mEq/L" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Phosphate: 4.7 mg/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "L: 6" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Glucose: 134 mg/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "I: 1" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Creatinine: 2.2 mg/dL" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Sodium: 137 mEq/L" ' |  | 
+ | "2148-02-03"  | "Lab"  |  | 'cell "Anion Gap: 14 mEq/L" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "MCH: 29.7 pg" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "RDW-SD: 59.1 fL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "MCHC: 32.2 g/dL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "MCV: 92 fL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "RDW: 18 %" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Hematocrit: 26.1 %" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Platelet Count: 297 K/uL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "White Blood Cells: 11.4 K/uL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Hemoglobin: 8.4 g/dL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Red Blood Cells: 2.83 m/uL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "L: 5" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "I: 1" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "H: 2" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Creatine Kinase (CK): 12 IU/L" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Calcium, Total: 7.9 mg/dL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Anion Gap: 11 mEq/L" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Chloride: 97 mEq/L" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Magnesium: 2.1 mg/dL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Bicarbonate: 28 mEq/L" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Potassium: 3.9 mEq/L" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Urea Nitrogen: 65 mg/dL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Phosphate: 4.4 mg/dL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Glucose: 106 mg/dL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "L: 2" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Sodium: 136 mEq/L" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "H: 6" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Creatinine: 1.9 mg/dL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Creatine Kinase (CK): 14 IU/L" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "RDW: 18 %" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Hematocrit: 23.6 %" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "White Blood Cells: 11.3 K/uL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "MCHC: 30.5 g/dL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "MCH: 28.7 pg" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Platelet Count: 301 K/uL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Hemoglobin: 7.2 g/dL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "MCV: 94 fL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "Red Blood Cells: 2.51 m/uL" ' |  | 
+ | "2148-02-02"  | "Lab"  |  | 'cell "RDW-SD: 60.4 fL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "MCHC: 31.5 g/dL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Red Blood Cells: 2.72 m/uL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "MCV: 93 fL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "MCH: 29.4 pg" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "RDW-SD: 59.8 fL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Hemoglobin: 8 g/dL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "White Blood Cells: 12.6 K/uL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "RDW: 18 %" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Hematocrit: 25.4 %" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Platelet Count: 278 K/uL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Anion Gap: 12 mEq/L" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Creatinine: 1.6 mg/dL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "L: 8" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Calcium, Total: 7.9 mg/dL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Chloride: 98 mEq/L" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Magnesium: 2 mg/dL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Urea Nitrogen: 62 mg/dL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Phosphate: 4.3 mg/dL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Sodium: 137 mEq/L" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "H: 4" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Bicarbonate: 27 mEq/L" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Glucose: 94 mg/dL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Potassium: 4 mEq/L" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "RDW-SD: 59 fL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "MCH: 29.6 pg" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Hematocrit: 26.1 %" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Hemoglobin: 8.3 g/dL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "White Blood Cells: 14.5 K/uL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "MCHC: 31.8 g/dL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Platelet Count: 314 K/uL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "MCV: 93 fL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "Red Blood Cells: 2.8 m/uL" ' |  | 
+ | "2148-02-01"  | "Lab"  |  | 'cell "RDW: 17.7 %" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "POTASSIUM HYDROXIDE PREPARATION: Test cancelled by laboratory. PATIENT CREDITED. Inappropriate specimen collection (swab) for Fungal Smear (___)." ' |  | 
+ | "2148-01-31"  | "Lab"  |  | "FUNGAL CULTURE:"  |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "ACID FAST CULTURE: A swab is not the optimal specimen for recovery of mycobacteria or filamentous fungi. A negative result should be interpreted with caution. Whenever possible tissue biopsy or aspirated fluid should be submitted. NO MYCOBACTERIA ISOLATED." ' |  | 
+ | "2148-01-31"  | "Lab"  |  | "WOUND CULTURE:"  |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "ACID FAST SMEAR: NO ACID FAST BACILLI SEEN ON DIRECT SMEAR." ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "GRAM STAIN: NO POLYMORPHONUCLEAR LEUKOCYTES SEEN. NO MICROORGANISMS SEEN." ' |  | 
+ | "2148-01-31"  | "Lab"  |  | "ACINETOBACTER BAUMANNII COMPLEX:"  |  | 
+ | "2148-01-31"  | "Lab"  |  | "ENTEROCOCCUS SP.:"  |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "CANDIDA ALBICANS: No susceptibility data present" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Calcium, Total: 8.2 mg/dL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "H: 3" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Glucose: 105 mg/dL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Potassium: 4.2 mEq/L" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "L: 12" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Anion Gap: 13 mEq/L" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Phosphate: 3.4 mg/dL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Bicarbonate: 27 mEq/L" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Magnesium: 2 mg/dL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Sodium: 136 mEq/L" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Creatinine: 1.5 mg/dL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Urea Nitrogen: 59 mg/dL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Chloride: 96 mEq/L" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "PTT: 28.5 sec" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "INR(PT): 1" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "PT: 10.5 sec" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "RDW-SD: 59.4 fL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "MCH: 29.1 pg" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Red Blood Cells: 2.99 m/uL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "White Blood Cells: 14.6 K/uL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Platelet Count: 267 K/uL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "MCV: 92 fL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "MCHC: 31.5 g/dL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Hemoglobin: 8.7 g/dL" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "RDW: 17.8 %" ' |  | 
+ | "2148-01-31"  | "Lab"  |  | 'cell "Hematocrit: 27.6 %" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "L: 4" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Sodium: 137 mEq/L" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Bilirubin, Total: 0.2 mg/dL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Chloride: 100 mEq/L" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Magnesium: 2 mg/dL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "H: 17" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Creatinine: 1.6 mg/dL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Bicarbonate: 28 mEq/L" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Calcium, Total: 7.9 mg/dL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Estimated GFR (MDRD equation): Using this patient''s age, gender, and serum creatinine value of 1.6, . estimated GFR (eGFR) is likely between 32 and 39 mL/min/1.73 m2, . provided the serum creatinine value is stable. . (Patients with more muscle mass and better nutritional status are more . likely to be at the higher end of this range.) . An eGFR < 60 suggests kidney disease in those below the age of 65 . and there may be kidney disease in those over 65.." ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Asparate Aminotransferase (AST): 16 IU/L" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Phosphate: 2.9 mg/dL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Alanine Aminotransferase (ALT): 7 IU/L" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Glucose: 76 mg/dL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Alkaline Phosphatase: 199 IU/L" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Urea Nitrogen: 58 mg/dL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Anion Gap: 9 mEq/L" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Potassium: 4 mEq/L" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Hematocrit: 27 %" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "MCHC: 31.5 g/dL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "RDW: 17.4 %" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "RDW-SD: 58.3 fL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "White Blood Cells: 11.9 K/uL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Hemoglobin: 8.5 g/dL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "MCV: 92 fL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Red Blood Cells: 2.95 m/uL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "MCH: 28.8 pg" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "Platelet Count: 228 K/uL" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "PT: 11.3 sec" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "INR(PT): 1" ' |  | 
+ | "2148-01-30"  | "Lab"  |  | 'cell "PTT: 30.3 sec" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Hemoglobin: 8.8 g/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Hematocrit: 28.1 %" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "MCH: 28.6 pg" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "RDW: 17.8 %" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "MCV: 91 fL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Red Blood Cells: 3.08 m/uL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "White Blood Cells: 13.7 K/uL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Platelet Count: 211 K/uL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "MCHC: 31.3 g/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "RDW-SD: 59.4 fL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "PTT: 29.8 sec" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "INR(PT): 1.1" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "PT: 12.1 sec" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Anion Gap: 14 mEq/L" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Chloride: 99 mEq/L" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Sodium: 137 mEq/L" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Glucose: 202 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Phosphate: 3.5 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "L: 7" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Bicarbonate: 24 mEq/L" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Potassium: 4.5 mEq/L" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "H: 6" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Urea Nitrogen: 58 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Calcium, Total: 8 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Creatinine: 1.7 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Magnesium: 2 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "MCHC: 31.7 g/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "RDW-SD: 59 fL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "MCV: 91 fL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Platelet Count: 205 K/uL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Red Blood Cells: 3.05 m/uL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Hematocrit: 27.8 %" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Hemoglobin: 8.8 g/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "RDW: 17.7 %" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "White Blood Cells: 13.6 K/uL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "MCH: 28.9 pg" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "PTT: 30.5 sec" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "PT: 12.4 sec" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "INR(PT): 1.1" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Calcium, Total: 7.9 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Creatinine: 1.8 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Sodium: 136 mEq/L" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Anion Gap: 13 mEq/L" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Phosphate: 3.2 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "L: 5" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Bicarbonate: 24 mEq/L" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Chloride: 99 mEq/L" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "H: 8" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Urea Nitrogen: 58 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Glucose: 108 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Potassium: 4 mEq/L" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "Magnesium: 2 mg/dL" ' |  | 
+ | "2148-01-29"  | "Lab"  |  | 'cell "I: 1" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | "TISSUE:"  |  | 
+ | "2148-01-28"  | "Lab"  |  | "WOUND CULTURE:"  |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "ANAEROBIC CULTURE: NO ANAEROBES ISOLATED." ' |  | 
+ | "2148-01-28"  | "Lab"  |  | "GRAM STAIN:"  |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "ACINETOBACTER BAUMANNII COMPLEX: No susceptibility data present" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "MIXED BACTERIAL FLORA: No susceptibility data present" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | "ENTEROCOCCUS FAECIUM:"  |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "MIXED BACTERIAL FLORA: No susceptibility data present" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "ENTEROBACTER CLOACAE COMPLEX: No susceptibility data present" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "H: 2" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "L: 4" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Vancomycin: 28.3 ug/mL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Blue Top Hold: HOLD. DISCARD GREATER THAN 24 HRS OLD." ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "EDTA Hold: HOLD. DISCARD GREATER THAN 8 HOURS OLD." ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Blue Top Hold: HOLD. DISCARD GREATER THAN 24 HRS OLD." ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Hemoglobin: 8.2 g/dL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Red Blood Cells: 2.78 m/uL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "RDW: 17.8 %" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "White Blood Cells: 11.6 K/uL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "MCV: 90 fL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "MCH: 29.5 pg" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Platelet Count: 168 K/uL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "MCHC: 32.7 g/dL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Hematocrit: 25.1 %" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "RDW-SD: 59.2 fL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "INR(PT): 1.2" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "PTT: 30.7 sec" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "PT: 13.2 sec" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Bicarbonate: 25 mEq/L" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Chloride: 100 mEq/L" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Anion Gap: 11 mEq/L" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Urea Nitrogen: 60 mg/dL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Sodium: 136 mEq/L" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Calcium, Total: 7.9 mg/dL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "L: 11" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "H: 1" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Creatinine: 1.9 mg/dL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Potassium: 3.8 mEq/L" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Phosphate: 3.6 mg/dL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Glucose: 147 mg/dL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Magnesium: 2.1 mg/dL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "C-Reactive Protein: 113.6 mg/L" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Blood Culture, Routine: NO GROWTH." ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "L: 6" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "I: 1" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "Vancomycin: 29.9 ug/mL" ' |  | 
+ | "2148-01-28"  | "Lab"  |  | 'cell "H: 8" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | "TETRACYCLINE:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "PIPERACILLIN/TAZO:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "TRIMETHOPRIM/SULFA:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CIPROFLOXACIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CIPROFLOXACIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CEFTAZIDIME:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CEFTAZIDIME:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "TRIMETHOPRIM/SULFA:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "LEVOFLOXACIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "GENTAMICIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "LEVOFLOXACIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CEFEPIME:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "TRIMETHOPRIM/SULFA:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CEFTAZIDIME:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CEFTRIAXONE:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CEFEPIME:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "TOBRAMYCIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "TOBRAMYCIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CEFEPIME:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "GENTAMICIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "PIPERACILLIN/TAZO:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CIPROFLOXACIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "AMIKACIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "TOBRAMYCIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "IMIPENEM:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "MEROPENEM:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "MEROPENEM:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "GENTAMICIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "MEROPENEM:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "PIPERACILLIN/TAZO:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "CEFTRIAXONE:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "AMIKACIN:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | "AMPICILLIN/SULBACTAM:"  |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "I: 1" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "RDW-SD: 58.2 fL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "MCHC: 31.6 g/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "MCV: 90 fL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Red Blood Cells: 2.85 m/uL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Hematocrit: 25.6 %" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Platelet Count: 193 K/uL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "MCH: 28.4 pg" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "White Blood Cells: 14.1 K/uL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Hemoglobin: 8.1 g/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "RDW: 17.8 %" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Calcium, Total: 7.8 mg/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Anion Gap: 12 mEq/L" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "L: 10" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "H: 12" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Creatinine: 1.9 mg/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Bicarbonate: 23 mEq/L" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Urea Nitrogen: 58 mg/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Potassium: 4.2 mEq/L" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Chloride: 100 mEq/L" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Albumin: 2.4 g/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Magnesium: 2.1 mg/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Phosphate: 3.7 mg/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Sodium: 135 mEq/L" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Glucose: 210 mg/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Iron: 56 ug/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Ferritin: 382 ng/mL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Transferrin: 105 mg/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Iron Binding Capacity, Total: 137 ug/dL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "PTT: 29.9 sec" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "PT: 13.2 sec" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "INR(PT): 1.2" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Folate: 20 ng/mL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Vitamin B12: 1224 pg/mL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "25-OH Vitamin D: 23 ng/mL" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "H: 6" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "L: 8" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "I: 1" ' |  | 
+ | "2148-01-27"  | "Lab"  |  | 'cell "Vancomycin: 31 ug/mL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Sodium: 137 mEq/L" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Urea Nitrogen: 59 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Bicarbonate: 24 mEq/L" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Potassium: 3.7 mEq/L" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "L: 2" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Creatinine: 2 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Calcium, Total: 7.7 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Glucose: 120 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Anion Gap: 13 mEq/L" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Phosphate: 3.3 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "H: 1" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Chloride: 100 mEq/L" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Magnesium: 2.2 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Potassium: 4.2 mEq/L" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "L: 9" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Anion Gap: 13 mEq/L" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Phosphate: 4.1 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Creatinine: 2.1 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Glucose: 231 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Magnesium: 2.3 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Urea Nitrogen: 60 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Calcium, Total: 7.8 mg/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Chloride: 99 mEq/L" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "H: 56" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Bicarbonate: 22 mEq/L" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Sodium: 134 mEq/L" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "MCH: 29.2 pg" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Hematocrit: 27.7 %" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Red Blood Cells: 3.05 m/uL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "MCV: 91 fL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Hemoglobin: 8.9 g/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "RDW: 18.6 %" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Platelet Count: 185 K/uL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "MCHC: 32.1 g/dL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "White Blood Cells: 15.7 K/uL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "RDW-SD: 61.2 fL" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "PTT: 29.7 sec" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "INR(PT): 1.1" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "PT: 12 sec" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "L: 10" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "H: 16" ' |  | 
+ | "2148-01-26"  | "Lab"  |  | 'cell "Vancomycin: 28.4 ug/mL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Specimen Type: VEN." ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Lactate: 1.6 mmol/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Free Calcium: 1.09 mmol/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "pH: 7.33 units" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Oxygen Saturation: 78 %" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Base Excess: -1 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "pO2: 46 mm Hg" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Calculated Total CO2: 26 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "pCO2: 48 mm Hg" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "H: 4" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "MCH: 29.2 pg" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Hemoglobin: 9.1 g/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "White Blood Cells: 16.7 K/uL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Red Blood Cells: 3.12 m/uL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Platelet Count: 194 K/uL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "RDW-SD: 60.8 fL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Hematocrit: 28 %" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "RDW: 18.6 %" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "MCHC: 32.5 g/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "MCV: 90 fL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Urea Nitrogen: 62 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Phosphate: 4.4 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Creatinine: 2.2 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Magnesium: 1.8 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Sodium: 136 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Potassium: 3.8 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Calcium, Total: 7.8 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Bicarbonate: 22 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Glucose: 229 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Chloride: 98 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Anion Gap: 16 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "I: 1" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "L: 5" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Specimen Type: VEN." ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Free Calcium: 1.13 mmol/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Lactate: 1.7 mmol/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "pH: 7.36 units" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "I: 1" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "INR(PT): 1.3" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Length of Urine Collection: RANDOM." ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Sodium: 136 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Anion Gap: 11 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Chloride: 99 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Magnesium: 1.8 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Creatinine: 2 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "L: 4" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Phosphate: 4.5 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Bicarbonate: 26 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Urea Nitrogen: 61 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Potassium: 4 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "H: 10" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Calcium, Total: 8.3 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Hemoglobin: 9 g/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Glucose: 177 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Osmolality, Urine: 319 mOsm/kg" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "RDW: 18.4 %" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "White Blood Cells: 10.4 K/uL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Sodium, Urine: <20." ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "MCH: 28.5 pg" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Red Blood Cells: 3.16 m/uL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "MCHC: 32.3 g/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "RDW-SD: 58.9 fL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "MCV: 88 fL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Platelet Count: 169 K/uL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Hematocrit: 27.9 %" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Creatinine, Urine: 62 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Urea Nitrogen, Urine: 349 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "PTT: 30.9 sec" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "PT: 13.7 sec" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Digoxin: 1.3 ng/mL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Specimen Type: VEN." ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "pH: 7.34 units" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Free Calcium: 1.13 mmol/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Lactate: 1.6 mmol/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "H: 8" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Platelet Count: 155 K/uL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Hematocrit: 27.4 %" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "I: 1" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "RDW-SD: 59.4 fL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "MCH: 28.8 pg" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Hemoglobin: 8.9 g/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "White Blood Cells: 9.7 K/uL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "MCHC: 32.5 g/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "RDW: 18.6 %" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Red Blood Cells: 3.09 m/uL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "MCV: 89 fL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "PTT: 33.4 sec" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Fibrinogen, Functional: 456 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "PT: 14.7 sec" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "INR(PT): 1.3" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "L: 3" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Magnesium: 1.8 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Sodium: 135 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Glucose: 246 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Potassium: 4.3 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Anion Gap: 13 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Bicarbonate: 26 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Urea Nitrogen: 60 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Phosphate: 4.7 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Chloride: 96 mEq/L" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Creatinine: 2.2 mg/dL" ' |  | 
+ | "2148-01-25"  | "Lab"  |  | 'cell "Calcium, Total: 8.3 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Specimen Type: VEN." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "pH: 7.35 units" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Free Calcium: 1.06 mmol/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Lactate: 2.3 mmol/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "RDW: 18.7 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Hematocrit: 28.6 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Hemoglobin: 9.3 g/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Red Blood Cells: 3.21 m/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "RDW-SD: 60.8 fL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCH: 29 pg" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCV: 89 fL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "White Blood Cells: 10.5 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCHC: 32.5 g/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Platelet Count: 163 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "INR(PT): 1.6" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "PT: 17.3 sec" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "PTT: 33.6 sec" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Specimen Type: VEN." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "pH: 7.31 units" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Free Calcium: 1.01 mmol/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Lactate: 2.5 mmol/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "I: 2" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Bicarbonate: 21 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Troponin T: 0.05 ng/mL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "L: 8" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Calcium, Total: 8.3 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Creatinine: 1.9 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Magnesium: 1.9 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Urea Nitrogen: 57 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Phosphate: 5.6 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Glucose: 280 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "H: 9" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Anion Gap: 13 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Potassium: 4.1 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Chloride: 96 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Sodium: 130 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCHC: 32.1 g/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCH: 28.9 pg" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Platelet Count: 209 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "RDW: 18.6 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Hemoglobin: 10.2 g/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Hematocrit: 31.8 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "White Blood Cells: 14.9 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCV: 90 fL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Red Blood Cells: 3.53 m/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "RDW-SD: 60.4 fL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "PTT: 36 sec" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "PT: 19 sec" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "INR(PT): 1.7" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Specimen Type: VEN." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Lactate: 2.7 mmol/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "pO2: 86 mm Hg" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Base Excess: 0 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Free Calcium: 1 mmol/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Calculated Total CO2: 28 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "pH: 7.27 units" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "pCO2: 59 mm Hg" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "H: 14" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "L: 7" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "I: 1" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Hypochromia: NORMAL." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Poikilocytosis: OCCASIONAL*." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Microcytes: NORMAL." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Platelet Smear: NORMAL." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Polychromasia: OCCASIONAL*." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Fibrinogen, Functional: 439 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "PTT: 39.1 sec" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "INR(PT): 2.3" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "PT: 25.2 sec" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Platelet Count: 213 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "White Blood Cells: 11 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Hemoglobin: 7.8 g/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Hematocrit: 25.3 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "RDW: 17.5 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Red Blood Cells: 2.65 m/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "RDW-SD: 62.1 fL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCHC: 30.8 g/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCV: 96 fL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCH: 29.4 pg" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Magnesium: 1.9 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Troponin T: 0.04 ng/mL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Sodium: 138 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Creatine Kinase, MB Isoenzyme: 2 ng/mL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Glucose: 198 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Bilirubin, Total: 0.7 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Potassium: 4.5 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Asparate Aminotransferase (AST): 10 IU/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Albumin: 1.9 g/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Creatinine: 2 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Alkaline Phosphatase: 133 IU/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Anion Gap: 16 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Creatine Kinase (CK): 20 IU/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Phosphate: 4.8 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Urea Nitrogen: 56 mg/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Chloride: 97 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Bicarbonate: 25 mEq/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Alanine Aminotransferase (ALT): <5." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Atypical Lymphocytes: 0 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Lymphocytes: 5 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Myelocytes: 0 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Metamyelocytes: 3 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Absolute Eosinophil Count: 0.11 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Absolute Basophil Count: 0.11 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Absolute Lymphocyte Count: 0.55 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Basophils: 1 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Neutrophils: 79 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Monocytes: 6 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Bands: 5 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Absolute Monocyte Count: 0.66 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Absolute Neutrophil Count: 9.24 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Eosinophils: 1 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Ovalocytes: OCCASIONAL*." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Anisocytosis: 1+*." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Macrocytes: NORMAL." ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Digoxin: 1.2 ng/mL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Troponin T: 0.04 ng/mL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Creatine Kinase, MB Isoenzyme: 2 ng/mL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "H: 14" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Creatine Kinase (CK): 19 IU/L" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "L: 5" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Platelet Count: 192 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Hematocrit: 21.3 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCV: 96 fL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "RDW: 17.9 %" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "RDW-SD: 62.9 fL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCHC: 31 g/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "MCH: 29.7 pg" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Hemoglobin: 6.6 g/dL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "White Blood Cells: 10.1 K/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "Red Blood Cells: 2.22 m/uL" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "INR(PT): 2.1" ' |  | 
+ | "2148-01-24"  | "Lab"  |  | 'cell "PT: 22.8 sec" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "C. difficile PCR: Negative for toxigenic C. difficile by the Cepheid nucleic acid amplification assay. (Reference Range-Negative)." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "MCH: 29.4 pg" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Hemoglobin: 8.5 g/dL" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "MCV: 96 fL" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "RDW: 18.1 %" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "MCHC: 30.7 g/dL" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Red Blood Cells: 2.89 m/uL" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Platelet Count: 208 K/uL" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "RDW-SD: 63.8 fL" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Hematocrit: 27.7 %" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "White Blood Cells: 8.7 K/uL" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Yeast: MANY" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Blood: SM*." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "WBC Clumps: MANY*." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Specific Gravity: 1.02" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Urobilinogen: NEG." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Leukocytes: LG." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Glucose: NEG." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Bilirubin: NEG." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Hyaline Casts: 28 #/lpf" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Urine Color: Yellow." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "WBC: >182*." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Nitrite: NEG." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Urine Appearance: Cloudy*." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "RBC: 173 #/hpf" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Protein: 30 mg/dL" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Bacteria: MANY*." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "pH: 5.5 units" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Epithelial Cells: 0 #/hpf" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Ketone: NEG." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | "TISSUE:"  |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "ACID FAST SMEAR: NO ACID FAST BACILLI SEEN ON DIRECT SMEAR." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "POTASSIUM HYDROXIDE PREPARATION: NO FUNGAL ELEMENTS SEEN." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "FUNGAL CULTURE: NO FUNGUS ISOLATED." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "ANAEROBIC CULTURE: NO ANAEROBES ISOLATED." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "ACID FAST CULTURE: NO MYCOBACTERIA ISOLATED." ' |  | 
+ | "2148-01-23"  | "Lab"  |  | "GRAM STAIN:"  |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "MIXED BACTERIAL FLORA: No susceptibility data present" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | "ACINETOBACTER BAUMANNII COMPLEX:"  |  | 
+ | "2148-01-23"  | "Lab"  |  | "NON-FERMENTER, NOT PSEUDOMONAS AERUGINOSA:"  |  | 
+ | "2148-01-23"  | "Lab"  |  | "ENTEROBACTER CLOACAE COMPLEX:"  |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "VIRIDANS STREPTOCOCCI: No susceptibility data present" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "INR(PT): 2.3" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "Fibrinogen, Functional: 768 mg/dL" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "PT: 25.7 sec" ' |  | 
+ | "2148-01-23"  | "Lab"  |  | 'cell "PTT: 55.1 sec" ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Blood Culture, Routine: NO GROWTH." ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Lactate: 1.4 mmol/L" ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "I: 0" ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Microcytes: NORMAL." ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Hypochromia: NORMAL." ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Macrocytes: 1+*." ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Polychromasia: NORMAL." ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Poikilocytosis: NORMAL." ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Light Green Top Hold: ___" ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Anion Gap: 14 mEq/L" ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Bicarbonate: 28 mEq/L" ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Potassium: 4.8 mEq/L" ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "L: 6" ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Sodium: 139 mEq/L" ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Glucose: 118 mg/dL" ' |  | 
+ | "2148-01-22"  | "Lab"  |  | 'cell "Urea Nitrogen: 57 mg/dL" ' |  | 
