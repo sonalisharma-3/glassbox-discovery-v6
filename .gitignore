@@ -1,0 +1,6 @@
+harness/.env
+runs/*/pw-tmp/
+runs/*/discovery_trace.jsonl
+runs/*/harness_logs/requests.jsonl
+runs/*/harness_logs/server.log
+.DS_Store

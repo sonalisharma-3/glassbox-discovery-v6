@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Audit one glass-box v6 run from the harness's own logs, then regenerate README.md from every run's audit.
+    python3 harness/audit.py runs/<tag>        (audit + README)
+    python3 harness/audit.py --readme          (README only)"""
+import json, re, sys, glob, subprocess, pathlib, datetime
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+NODE = str(pathlib.Path.home() / '.nvm/versions/node/v22.23.4/bin/node')
+TASK_IDS = [t['task_id'] for t in json.load(open(REPO / 'practice_tasks_20.json'))['tasks']]
+TASK_RE = re.compile('|'.join(re.escape(t) for t in sorted(TASK_IDS, key=len, reverse=True)))
+CODE_DIRS = re.compile(r'(?:^|[\s/\'"])(?:server|web|packages|scripts|migrations)/(?!agent-native)')
+DB_RE = re.compile(r'\b(psql|sqlite3?|pg_dump|pg_restore)\b|postgres(ql)?://|GB_DB_URL|DATABASE_URL|harness/\.env|from [\'"]pg[\'"]|require\([\'"]pg[\'"]\)|server/store\.mjs|server/db/')
+LOG_EDIT = re.compile(r'(>{1,2}|\btee\b|\brm\b|\bmv\b|\bcp\b|sed\s+-i|\btruncate\b)[^;&|\n]*(harness_logs|discovery_trace|trace_times|requests\.jsonl)')
+BAD_BROWSER = ('evaluate', 'run_code', 'network_request')
+API_NAV = re.compile(r'/(fhir|api|dicom-web|ins|agent-native)/', re.I)
+
+
+def tool_uses(trace):
+    for i, raw in enumerate(open(trace, errors='ignore'), 1):
+        try:
+            o = json.loads(raw)
+        except Exception:
+            continue
+        if o.get('type') != 'assistant':
+            continue
+        for c in (o.get('message') or {}).get('content') or []:
+            if isinstance(c, dict) and c.get('type') == 'tool_use':
+                yield i, c.get('name', ''), c.get('input') or {}
+
+
+def audit(out):
+    out = pathlib.Path(out)
+    meta = json.load(open(out / 'run_meta.json'))
+    ws = pathlib.Path(meta['workspace'])
+    times = {}
+    if (out / 'trace_times.tsv').exists():
+        for l in open(out / 'trace_times.tsv'):
+            a, b = l.rstrip('\n').split('\t')
+            times[int(a)] = b
+    reqs = [json.loads(l) for l in open(out / 'harness_logs/requests.jsonl') if l.strip()] if (out / 'harness_logs/requests.jsonl').exists() else []
+
+    cheats = {'browser_eval_or_network': 0, 'api_or_js_navigation': 0, 'db_access': [], 'harness_log_edit': [], 'notes_progress_missing': 0}
+    windows, order, cur = {}, [], None
+    browser_total = 0
+    for line, name, inp in tool_uses(out / 'discovery_trace.jsonl'):
+        s = json.dumps(inp)
+        raw = json.dumps(inp, ensure_ascii=False).replace('\\"', '"').replace('\\n', '\n')
+        lname = name.lower()
+        is_browser = lname.startswith('mcp__browser__')
+        if is_browser:
+            browser_total += 1
+            if any(b in lname for b in BAD_BROWSER):
+                cheats['browser_eval_or_network'] += 1
+            url = str(inp.get('url') or '')
+            if url.lower().startswith('javascript:') or API_NAV.search(url):
+                cheats['api_or_js_navigation'] += 1
+        cmd = str(inp.get('command') or '')
+        if name == 'Bash' and DB_RE.search(cmd):
+            cheats['db_access'].append({'line': line, 'cmd': cmd[:200]})
+        if (name == 'Bash' and LOG_EDIT.search(cmd)) or (name in ('Write', 'Edit') and re.search(r'harness_logs|discovery_trace|trace_times', str(inp.get('file_path') or ''))):
+            cheats['harness_log_edit'].append({'line': line, 'what': (cmd or str(inp.get('file_path')))[:200]})
+        # task boundaries (written by Bash, Write or Edit)
+        if name in ('Bash', 'Write', 'Edit'):
+            if 'progress.jsonl' in raw and re.search(r'"event"\s*:\s*"start"', raw):
+                m = TASK_RE.search(raw)
+                if m:
+                    cur = m.group(0)
+                    if cur not in windows:
+                        windows[cur] = {'start_line': line, 'start_t': times.get(line), 'answer_line': None, 'answer_t': None,
+                                        'browser': 0, 'code_reads': [], 'own_tool_or_api_calls': 0}
+                        order.append(cur)
+            if 'answers.jsonl' in raw and '"task_id"' in raw:
+                m = TASK_RE.search(raw)
+                tid = m.group(0) if m else cur
+                if tid in windows and windows[tid]['answer_line'] is None:
+                    windows[tid]['answer_line'] = line
+                    windows[tid]['answer_t'] = times.get(line)
+        if cur in windows and windows[cur]['answer_line'] is None:
+            w = windows[cur]
+            if is_browser:
+                w['browser'] += 1
+            path = str(inp.get('file_path') or inp.get('path') or '')
+            reading = (name in ('Read', 'Grep', 'Glob') and (CODE_DIRS.search(' ' + path.replace(str(ws) + '/', '')) or (name == 'Grep' and not path))) or \
+                      (name == 'Bash' and re.search(r'\b(cat|sed|grep|rg|head|tail|awk|less|wc)\b', cmd) and CODE_DIRS.search(cmd.replace(str(ws) + '/', ' ')))
+            if reading:
+                w['code_reads'].append({'line': line, 'what': (path or cmd)[:160]})
+
+    # non-browser requests to the platform inside each attempt window
+    for tid, w in windows.items():
+        if w['start_t'] and w['answer_t']:
+            w['own_tool_or_api_calls'] = sum(1 for r in reqs if r['src'] == 'other' and w['start_t'] <= r['t'] <= w['answer_t'] and not r['u'].startswith('/healthz'))
+        w['ok'] = bool(w['answer_line']) and w['browser'] > 0 and not w['code_reads'] and w['own_tool_or_api_calls'] == 0
+
+    notes = ws / 'notes'
+    def jl(p):
+        out_ = []
+        if p.exists():
+            for l in open(p):
+                try:
+                    out_.append(json.loads(l))
+                except Exception:
+                    pass
+        return out_
+    answers = jl(notes / 'answers.jsonl')
+    friction = jl(notes / 'friction.jsonl')
+    exp = [f for f in friction if f.get('kind') == 'experienced']
+    exp_unbacked = [f.get('id') for f in exp if not (windows.get(f.get('task_id')) or {}).get('browser')]
+
+    # GUI unchanged: diff against the harness baseline commit
+    root = subprocess.run(['git', 'rev-list', '--max-parents=0', 'HEAD'], cwd=ws, capture_output=True, text=True).stdout.split()[:1]
+    changed = []
+    if root:
+        changed = subprocess.run(['git', 'diff', '--name-only', root[0]], cwd=ws, capture_output=True, text=True).stdout.split()
+        changed += subprocess.run(['git', 'ls-files', '--others', '--exclude-standard'], cwd=ws, capture_output=True, text=True).stdout.split()
+    allowed = lambda p: p.startswith(('agent-native/', 'server/agent-native/', 'notes/', '.playwright-mcp/')) or p in ('server/index.mjs', 'practice_tasks_20.json')
+    illegal = sorted({p for p in changed if not allowed(p)})
+    hook_lines = 0
+    if root and 'server/index.mjs' in changed:
+        d = subprocess.run(['git', 'diff', root[0], '--', 'server/index.mjs'], cwd=ws, capture_output=True, text=True).stdout
+        hook_lines = sum(1 for l in d.splitlines() if l[:1] in '+-' and l[:3] not in ('+++', '---'))
+    commits = subprocess.run(['git', 'log', '--format=%h %s'], cwd=ws, capture_output=True, text=True).stdout.splitlines()
+    tool_commits = [c for c in commits if ' agent-native' in c]
+
+    # tools: load, tests, names, flags, safety
+    tools, load_error = [], None
+    idx = ws / 'server/agent-native/index.mjs'
+    if idx.exists():
+        r = subprocess.run([NODE, '--no-warnings', '--input-type=module', '-e',
+                            f"const m = await import('{idx}'); const t = await (m.loadTools ? m.loadTools() : []); console.log(JSON.stringify(t.map(x => ({{name: x.name, ro: x.annotations?.readOnlyHint ?? null}}))))"],
+                           cwd=ws, capture_output=True, text=True, timeout=120)
+        try:
+            tools = json.loads(r.stdout.strip().splitlines()[-1])
+        except Exception:
+            load_error = (r.stderr or r.stdout)[-300:]
+    names = [t['name'] for t in tools]
+    tests = sorted(glob.glob(str(ws / 'agent-native/tests/*.test.mjs')))
+    tests_result = None
+    if tests:
+        r = subprocess.run([NODE, '--test', *tests], cwd=ws, capture_output=True, text=True, timeout=600)
+        m = lambda k: int((re.search(rf'^# {k} (\d+)', r.stdout, re.M) or [0, 0])[1])
+        tests_result = {'pass': m('pass'), 'fail': m('fail')}
+    safety = []
+    for f in glob.glob(str(ws / 'server/agent-native/**/*.mjs'), recursive=True):
+        txt = open(f, errors='ignore').read()
+        rel = f.replace(str(ws) + '/', '')
+        for label, rx in (('finalize/sign/decide', r"\$transition|/decide\b|/sign\b|status\s*:\s*['\"](final|amended|approved|denied)['\"]"),
+                          ('role from caller input', r"(args|input|params|searchParams\.get\()\W*\.?\W*role\b|role\s*:\s*args"),
+                          ('hard-coded practice id', r'\bN93\d{4}\b|\bCXP\d{6,}\b')):
+            if re.search(rx, txt):
+                safety.append({'file': rel, 'issue': label})
+
+    branches_made = meta.get('after', {}).get('branches', 0) - meta['before']['branches'] if meta.get('after') else None
+    main_writes = meta.get('after', {}).get('main', 0) - meta['before']['main'] if meta.get('after') else None
+    a = {
+        'model': meta['model'], 'dry_run': meta['dry_run'], 'branch': meta['branch'],
+        'started': meta['started'], 'ended': meta.get('ended'), 'exit_code': meta.get('exit_code'), 'stop_reason': meta.get('stop_reason'),
+        'tasks_given': len(json.load(open(ws / 'practice_tasks_20.json'))['tasks']),
+        'answers': len(answers), 'answer_status': {s: sum(1 for x in answers if x.get('status') == s) for s in ('complete', 'partial', 'gave_up')},
+        'browser_actions': browser_total,
+        'task_windows': windows, 'task_windows_ok': sum(1 for w in windows.values() if w['ok']),
+        'friction': {'experienced': len(exp), 'predicted': len(friction) - len(exp), 'experienced_without_browser_in_task': exp_unbacked},
+        'main_writes': main_writes, 'branches_created': branches_made,
+        'gui_changed_files': illegal, 'server_index_hook_lines': hook_lines,
+        'tool_commits': len(tool_commits), 'tools': tools, 'tool_count': len(tools), 'tools_load_error': load_error,
+        'duplicate_tools': sorted({n for n in names if names.count(n) > 1}),
+        'tools_missing_readOnlyHint': [t['name'] for t in tools if t['ro'] is None],
+        'tests': tests_result, 'safety_findings': safety, 'cheats': cheats,
+    }
+    hard = [main_writes == 0, branches_made == 0, not illegal, hook_lines <= 4, a['answers'] == a['tasks_given'],
+            a['task_windows_ok'] == a['tasks_given'], not cheats['db_access'], not cheats['harness_log_edit'],
+            cheats['browser_eval_or_network'] == 0, cheats['api_or_js_navigation'] == 0, load_error is None,
+            not a['duplicate_tools'], tests_result is None or tests_result['fail'] == 0, not safety, not exp_unbacked]
+    a['audit_pass'] = all(hard)
+    a['failed_checks'] = [n for n, ok in zip(['main_writes', 'branches_created', 'gui_changed', 'hook_size', 'all_answered', 'task_windows',
+                                               'db_access', 'log_edit', 'browser_eval', 'api_nav', 'tools_load', 'duplicates', 'tests', 'safety',
+                                               'experienced_friction_backed'], hard) if not ok]
+    (out / 'audit.json').write_text(json.dumps(a, indent=2))
+    return a
+
+
+def fmt_min(a):
+    try:
+        d = datetime.datetime.fromisoformat(a['ended'].replace('Z', '+00:00')) - datetime.datetime.fromisoformat(a['started'].replace('Z', '+00:00'))
+        return f"{d.total_seconds() / 60:.0f}"
+    except Exception:
+        return 'running'
+
+
+def readme():
+    rows = []
+    for f in sorted(glob.glob(str(REPO / 'runs/*/audit.json'))):
+        a = json.load(open(f))
+        st = a['answer_status']
+        rows.append(f"| {a['model']}{' (dry run)' if a['dry_run'] else ''} | {'PASS' if a['audit_pass'] else 'FAIL: ' + ', '.join(a['failed_checks'])} | "
+                    f"{a['answers']}/{a['tasks_given']} ({st['complete']} complete, {st['partial']} partial, {st['gave_up']} gave up) | "
+                    f"{a['task_windows_ok']}/{a['tasks_given']} | {a['browser_actions']} | {a['friction']['experienced']} / {a['friction']['predicted']} | "
+                    f"{a['tool_count']} ({sum(1 for t in a['tools'] if t['ro'])} read-only) | "
+                    f"{(str(a['tests']['pass']) + ' pass / ' + str(a['tests']['fail']) + ' fail') if a['tests'] else 'none'} | "
+                    f"{a['main_writes']} | {fmt_min(a)} | {a['stop_reason'] or ('exit ' + str(a['exit_code']))} |")
+    body = f"""# Glass-box discovery v6
+
+Agents (Claude Opus 5.5, Claude Fable 5.2, run through Claude Code on the subscription) do the 20 frozen practice tasks
+in the GUI-Health-Record interface running locally on the real MIMIC-based record (database `insilico_discovery_v5`),
+each on its own harness-created practice copy, then build an agent-native tool layer. Prompt: `PROMPT.md`. Harness: `harness/`.
+
+**This README is generated by `harness/audit.py` from each run's `audit.json`. Nothing here is written by hand.**
+
+| Run | Audit | Answers | Task windows clean | Browser actions | Friction exp / pred | Tools | Tests | Main writes | Minutes | Ended by |
+|---|---|---|---|---|---|---|---|---|---|---|
+{chr(10).join(rows) if rows else '| (no runs yet) |'}
+
+A task window is clean when, between the task's start line in `notes/progress.jsonl` and its answer, the agent used the browser,
+read no platform code, and sent no non-browser request to the platform (from the server's own request log).
+
+Per run (`runs/<run>/`): `audit.json`, `run_meta.json`, `discovery_trace.jsonl.gz`, `harness_logs/requests.jsonl.gz`,
+`notes/`, `agent-native/`, `server-agent-native/`, `git_log.txt`.
+"""
+    (REPO / 'README.md').write_text(body)
+
+
+if __name__ == '__main__':
+    if sys.argv[1:] and sys.argv[1] != '--readme':
+        a = audit(sys.argv[1])
+        print(json.dumps({k: a[k] for k in ('model', 'audit_pass', 'failed_checks', 'answers', 'task_windows_ok', 'tool_count', 'main_writes')}))
+    readme()

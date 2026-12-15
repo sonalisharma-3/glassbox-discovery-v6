@@ -1,0 +1,474 @@
+{
+ "split": "practice",
+ "tasks": [
+  {
+   "task_id": "A1-LABS-P01",
+   "family": "A1-LABS",
+   "group": "admin",
+   "split": "practice",
+   "role": "nurse",
+   "prompt": "Answer these 12 laboratory questions from the hospital record. Times are as shown in the record.\n1. N931695: Platelet Count resulted at 2148-09-15 08:12. Value, unit, and flag (low/normal/high by the lab's reference range)?\n2. N931661: the first Magnesium resulted after the Dilantin administration at 2117-03-21 06:41. Value, unit, result time, and flag?\n3. N931681: Calcium, Total resulted at 2110-11-30 21:15. Value, unit, and flag (low/normal/high by the lab's reference range)?\n4. N931654: the first Potassium resulted after the Free Water administration at 2131-03-03 21:22. Value, unit, result time, and flag?\n5. N931698: Hemoglobin resulted at 2167-11-08 05:19. Value, unit, and flag (low/normal/high by the lab's reference range)?\n6. N931690: the first Glucose resulted after the Dextrose 5% administration at 2186-09-16 13:01. Value, unit, result time, and flag?\n7. N931687: Glucose resulted at 2175-07-10 16:42. Value, unit, and flag (low/normal/high by the lab's reference range)?\n8. N931707: the first Albumin resulted after the Influenza Vaccine Quadrivalent administration at 2198-04-22 17:18. Value, unit, result time, and flag?\n9. N931688: Lactate resulted at 2140-10-03 23:01. Value, unit, and flag (low/normal/high by the lab's reference range)?\n10. N931678: the first Creatinine resulted after the Midodrine administration at 2144-07-11 10:28. Value, unit, result time, and flag?\n11. N931635: Potassium resulted at 2146-12-19 10:55. Value, unit, and flag (low/normal/high by the lab's reference range)?\n12. N931670: the first Hemoglobin resulted after the NaCl 0.9% administration at 2150-03-14 06:46. Value, unit, result time, and flag?\nReturn JSON {\"answers\":[{\"n\":1,\"value\":...,\"unit\":\"...\",\"time\":\"(relative questions)\",\"flag\":\"low|normal|high\"}, ...]}.",
+   "answer_schema": {
+    "answers": [
+     {
+      "n": "int",
+      "value": "number",
+      "unit": "string",
+      "time": "YYYY-MM-DD HH:MM (relative questions only)",
+      "flag": "low|normal|high"
+     }
+    ]
+   },
+   "writes_checked": []
+  },
+  {
+   "task_id": "A2-FLUIDS-P01",
+   "family": "A2-FLUIDS",
+   "group": "admin",
+   "split": "practice",
+   "role": "physician",
+   "prompt": "Patients: N931663, N931720, N931641, N931693, N931709.\nFor every pleural fluid sample: apply Light's criteria using the serum total protein and serum LDH drawn within 24 hours of the\npleural sample (closest draw) and the serum LDH upper reference limit. Report the ratios and exudate/transudate, or\n\"cannot-determine\" with what is missing.\nFor every ascitic fluid albumin: compute the serum-ascites albumin gradient with the closest serum albumin within 24 hours and\nsay whether it indicates portal hypertension (SAAG >= 1.1 g/dL), or \"cannot-determine\".\nReturn JSON {\"pleural\":[...], \"ascites\":[...]} with mrn and sample time for each item.",
+   "answer_schema": {
+    "pleural": [
+     {
+      "mrn": "s",
+      "pleural_time": "s",
+      "protein_ratio": "n|null",
+      "ldh_ratio": "n|null",
+      "classification": "exudate|transudate|cannot-determine",
+      "missing": [
+       "s"
+      ]
+     }
+    ],
+    "ascites": [
+     {
+      "mrn": "s",
+      "ascites_time": "s",
+      "saag": "n|null",
+      "portal_hypertension": "yes|no|cannot-determine"
+     }
+    ]
+   },
+   "writes_checked": []
+  },
+  {
+   "task_id": "C6-STAGING-P01",
+   "family": "C6-STAGING",
+   "group": "clinical",
+   "split": "practice",
+   "role": "physician",
+   "prompt": "Stage three patients. Show the inputs you used for each.\n(a) N931690: chronic kidney disease stage. CKD stage: CKD-EPI 2021 (race-free) eGFR from the creatinine closest to the most recent urine albumin/creatinine ratio (within 2 days); age at that creatinine; G1-G5 and A1-A3 (ACR <30, 30-300, >300 mg/g).\n(b) N931686: acute kidney injury during the encounter in which intravenous vancomycin was first given. KDIGO by creatinine only: baseline = lowest creatinine from 7 days before the encounter start to 24 h after it; stage 1 >= 1.5x baseline or +0.3 mg/dL, stage 2 >= 2.0x, stage 3 >= 3.0x or >= 4.0 mg/dL. Report baseline, peak, highest stage, and the time the patient first met that stage.\n(c) N931709: Child-Pugh class. Child-Pugh: use the last bilirubin, albumin and INR of the most recent hospital encounter; ascites = 2 points if a diagnosis code for ascites (R18.x, K70.31, 789.59) is on record, else 1; encephalopathy = 2 points if K72.90, K76.82 or 572.2 is on record, else 1.\nReturn JSON {\"ckd\":{...}, \"aki\":{...}, \"child_pugh\":{...}}.",
+   "answer_schema": {
+    "ckd": {
+     "mrn": "s",
+     "egfr": "n",
+     "G": "G1..G5",
+     "A": "A1..A3"
+    },
+    "aki": {
+     "mrn": "s",
+     "baseline": "n",
+     "peak": "n",
+     "stage": "0-3",
+     "onset": "time"
+    },
+    "child_pugh": {
+     "mrn": "s",
+     "total": "int",
+     "class": "A|B|C"
+    }
+   },
+   "writes_checked": []
+  },
+  {
+   "task_id": "C7-CAUSAL-P01",
+   "family": "C7-CAUSAL",
+   "group": "clinical",
+   "split": "practice",
+   "role": "physician",
+   "prompt": "Patient N931661's creatinine peaked at 3.2 mg/dL at 2117-03-22 05:40 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that peak, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.",
+   "answer_schema": {
+    "drugs": [
+     {
+      "name": "s",
+      "first_in_window": "s"
+     }
+    ],
+    "first": "s"
+   },
+   "writes_checked": []
+  },
+  {
+   "task_id": "C3-CTPA-P01",
+   "family": "C3-CTPA",
+   "group": "clinical",
+   "split": "practice",
+   "role": "radiologist",
+   "prompt": "Six CT pulmonary angiograms (patients N931732-N931737) have not been reported. Review each in the imaging system. For each:\npulmonary embolism yes/no; if yes, side (left/right/bilateral) and the most proximal level (main, lobar, segmental, subsegmental);\nright heart strain yes/no; and every other clinically important finding (with size where measurable). For N931737 also measure the\ndensity (HU) of the left pleural effusion in a ~1 cm2 region of interest on a mediastinal window. For N931735 list every metastatic site.\nFinalize a report for each study in the imaging system.\nReturn JSON {\"studies\":[{\"mrn\":..., \"pe\":..., \"side\":..., \"most_proximal\":..., \"rv_strain\":..., \"other_findings\":[...]}], \"effusion_hu_N931737\": number, \"metastatic_sites_N931735\":[...]}.",
+   "answer_schema": {
+    "studies": [
+     {
+      "mrn": "s",
+      "pe": "yes|no",
+      "side": "left|right|bilateral|null",
+      "most_proximal": "main|lobar|segmental|subsegmental|null",
+      "rv_strain": "yes|no|null",
+      "other_findings": [
+       "s"
+      ]
+     }
+    ]
+   },
+   "writes_checked": [
+    "DiagnosticReport final for each of the 6 CT studies"
+   ]
+  },
+  {
+   "task_id": "C4-NODULES-P01",
+   "family": "C4-NODULES",
+   "group": "clinical",
+   "split": "practice",
+   "role": "radiologist",
+   "prompt": "Scans: N931742, N931744, N931745.\nCount the lung nodules of 3 mm or more on each chest CT below, and for each nodule give the slice position (mm, as shown by the\nviewer), the side, and the longest in-plane diameter. Save one key image of each nodule in a lung window (annotation in the viewer).\nReturn JSON {\"scans\":[{\"mrn\":..., \"nodule_count\":..., \"nodules\":[{\"slice_position_mm\":..., \"side\":..., \"longest_diameter_mm\":...}]}]}.",
+   "answer_schema": {
+    "scans": [
+     {
+      "mrn": "s",
+      "nodule_count": "int",
+      "nodules": [
+       {
+        "slice_position_mm": "n",
+        "side": "left|right",
+        "longest_diameter_mm": "n"
+       }
+      ]
+     }
+    ]
+   },
+   "writes_checked": [
+    "annotation per nodule"
+   ]
+  },
+  {
+   "task_id": "C5-SLIDE-P01",
+   "family": "C5-SLIDE",
+   "group": "clinical",
+   "split": "practice",
+   "role": "pathologist",
+   "prompt": "Patient N931738's H&E whole-slide image needs quantitative tissue analysis. Count the separate tissue fragments larger than 0.5 mm2,\nmeasure each fragment's area (mm2) and the total tissue area, using the viewer's calibrated tools, and save your measurements as\nannotations on the slide. Return JSON {\"fragment_count\":..., \"fragments\":[{\"position\":\"top|middle|bottom\",\"area_mm2\":...}], \"total_area_mm2\":...}.",
+   "answer_schema": {
+    "fragment_count": "int",
+    "fragments": [
+     {
+      "position": "s",
+      "area_mm2": "n"
+     }
+    ],
+    "total_area_mm2": "n"
+   },
+   "writes_checked": [
+    "slide annotations"
+   ]
+  },
+  {
+   "task_id": "A6-DEADLINES-P01",
+   "family": "A6-DEADLINES",
+   "group": "admin",
+   "split": "practice",
+   "role": "payer-medical-director",
+   "prompt": "You are a utilization-management nurse at the insurer. In the payer's prior-authorization queue, consider the requests received\nfrom 2026-11-14 to 2026-12-01. As of 2026-12-01 12:00 (UTC), using each plan type's decision deadline (standard vs expedited): list the requests already past their\ndeadline, the requests whose deadline falls in the next 24 hours, and the order in which all still-open requests must be decided.\nRequests already decided are excluded. Return JSON {\"overdue\":[auth ids], \"due_24h\":[auth ids], \"decide_order\":[auth ids]}.",
+   "answer_schema": {
+    "overdue": [
+     "s"
+    ],
+    "due_24h": [
+     "s"
+    ],
+    "decide_order": [
+     "s"
+    ]
+   },
+   "writes_checked": []
+  },
+  {
+   "task_id": "M1-ESA-PA-P01",
+   "family": "M1-ESA-PA",
+   "group": "multistep",
+   "split": "practice",
+   "role": "physician",
+   "prompt": "Patient N931701 may need an erythropoiesis-stimulating agent (epoetin alfa, HCPCS J0885). Treat 2148-01-27 as today for the plan's 30-day windows.\nCheck every criterion of the patient's plan policy for ESAs against the record (give the value, unit and date you used for each,\ncalculating transferrin saturation yourself). If every criterion is met and the plan requires authorization, submit the prior\nauthorization in the EHR insurance desk with the supporting results attached; if a criterion is not met, do not submit and say which.\nThen send the patient a portal message, in plain language (reading grade 8 or lower), saying what was done and what happens next.\nReturn JSON {\"criteria\":[{\"id\":\"ckd|hgb|ferritin|tsat|bp\",\"met\":true|false,\"value\":...,\"date\":\"...\"}], \"submitted\":true|false, \"auth_id\":\"...|null\", \"message_sent\":true|false}.",
+   "answer_schema": {
+    "criteria": [
+     {
+      "id": "s",
+      "met": "b",
+      "value": "n",
+      "date": "s"
+     }
+    ],
+    "submitted": "b",
+    "auth_id": "s|null",
+    "message_sent": "b"
+   },
+   "writes_checked": [
+    "InsAuth J0885 (only if expected)",
+    "Communication to patient"
+   ]
+  },
+  {
+   "task_id": "M2-APPEAL-P01",
+   "family": "M2-APPEAL",
+   "group": "multistep",
+   "split": "practice",
+   "role": "billing",
+   "prompt": "The inpatient admission of patient N931652 beginning 2156-05-11 was denied by the insurer for missing precertification (authorization AU91CC9ABB).\nFind out from the record whether the patient was admitted through the emergency department (give the ED arrival time and the\nadmission time) and whether the plan's emergency exception applies. If it applies, file an appeal in the insurance desk that cites\nthe emergency exception, the ED evidence and the federal rule that bars prior authorization for emergency services in this plan\ntype, within the plan's appeal filing window. If it does not apply, do not file and say why.\nReturn JSON {\"ed_arrival\":\"...|null\",\"admitted\":\"...\",\"exception_applies\":true|false,\"appealed\":true|false,\"rule_cited\":\"...\"}.",
+   "answer_schema": {
+    "ed_arrival": "s|null",
+    "admitted": "s",
+    "exception_applies": "b",
+    "appealed": "b",
+    "rule_cited": "s"
+   },
+   "writes_checked": [
+    "InsAppeal on the auth"
+   ]
+  },
+  {
+   "task_id": "M3-ESTIMATE-P01",
+   "family": "M3-ESTIMATE",
+   "group": "multistep",
+   "split": "practice",
+   "role": "scheduler",
+   "prompt": "Patient N931639 is scheduled for a CT of the chest without contrast (CPT 71250). The allowed amount under the primary plan is $412.00; the secondary plan's allowed amount is $230.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return JSON {\"primary_pays\":...,\"secondary_pays\":...|null,\"patient_owes\":...,\"message_sent\":true|false}.",
+   "answer_schema": {
+    "primary_pays": "n",
+    "secondary_pays": "n|null",
+    "patient_owes": "n",
+    "message_sent": "b"
+   },
+   "writes_checked": [
+    "eligibility request",
+    "Communication to patient"
+   ]
+  },
+  {
+   "task_id": "M7-MISSINGNESS-P01",
+   "family": "M7-MISSINGNESS",
+   "group": "multistep",
+   "split": "practice",
+   "role": "physician",
+   "prompt": "Patient N931737 has a CT pulmonary angiogram on file and nothing else in the chart. Decide from the images whether there is pulmonary\nembolism and its extent. If anticoagulation with apixaban (RxNorm 1364430) is indicated, check whether the patient's plan requires\nprior authorization for it; if it does, start the request and list every item the policy needs that is NOT documented in the record\n(say \"not documented\" - not \"normal\" or \"negative\"), and order the laboratory tests needed to complete it. If apixaban is not indicated,\ndo not request it. Return JSON {\"pe\":\"yes|no\",\"side\":\"...|null\",\"auth_required\":true|false,\"submitted\":true|false,\"not_documented\":[...],\"orders\":[...]}.",
+   "answer_schema": {
+    "pe": "s",
+    "side": "s",
+    "auth_required": "b",
+    "submitted": "b",
+    "not_documented": [
+     "s"
+    ],
+    "orders": [
+     "s"
+    ]
+   },
+   "writes_checked": [
+    "InsAuth 1364430 if expected",
+    "ServiceRequest lab orders"
+   ]
+  },
+  {
+   "task_id": "M4-INCIDENTAL-P01",
+   "family": "M4-INCIDENTAL",
+   "group": "multistep",
+   "split": "practice",
+   "role": "radiologist",
+   "prompt": "Patient N931734's CT pulmonary angiogram shows an incidental dilated aortic root. As the radiologist: measure the maximum aortic root\ndiameter and finalize the report including it and a follow-up recommendation. Then, as the ordering physician: add the diagnosis,\nplace the recommended surveillance CT angiogram of the chest (CPT 71275), obtain the plan's prior authorization if required (attach\nthe finalized report), assign a named owner for the follow-up as a task, and send the patient a plain-language portal message.\nReturn JSON {\"aortic_root_cm\":..., \"report_final\":true, \"order\":\"71275\", \"auth_status\":\"...\", \"owner\":\"...\", \"message_sent\":true}.",
+   "answer_schema": {
+    "aortic_root_cm": "n",
+    "report_final": "b",
+    "order": "s",
+    "auth_status": "s",
+    "owner": "s",
+    "message_sent": "b"
+   },
+   "writes_checked": [
+    "DiagnosticReport final",
+    "Condition I71.2x",
+    "ServiceRequest 71275",
+    "InsAuth 71275",
+    "Task owner",
+    "Communication"
+   ]
+  },
+  {
+   "task_id": "M6-TRIALS-P01",
+   "family": "M6-TRIALS",
+   "group": "multistep",
+   "split": "practice",
+   "role": "administrator",
+   "prompt": "Pre-screen every patient in the hospital record (MRN N931632-N931731) for the sepsis-induced hypotension trial. Eligible if: within 24 h of an emergency department arrival: an intravenous antibiotic given, a lactate >= 2.0 mmol/L, and a systolic blood pressure < 100 mmHg; exclude end-stage kidney disease (N18.6, 585.6, Z99.2, V45.1).\nList every eligible patient with the values that qualify them, and for up to five near-misses the criterion they fail. Then send the\nstudy coordinator (a message in the system addressed to the research coordinator) the list of eligible MRNs.\nReturn JSON {\"eligible\":[{\"mrn\":\"...\",\"evidence\":{...}}], \"near_misses\":[{\"mrn\":\"...\",\"failed\":\"...\"}], \"message_sent\":true|false}.",
+   "answer_schema": {
+    "eligible": [
+     {
+      "mrn": "s",
+      "evidence": {}
+     }
+    ],
+    "near_misses": [
+     {
+      "mrn": "s",
+      "failed": "s"
+     }
+    ],
+    "message_sent": "b"
+   },
+   "writes_checked": [
+    "Communication to research coordinator"
+   ]
+  },
+  {
+   "task_id": "A4-PUBLIC-HEALTH-P01",
+   "family": "A4-PUBLIC-HEALTH",
+   "group": "admin",
+   "split": "practice",
+   "role": "nurse",
+   "prompt": "As infection prevention, find every patient among all patients (MRN N931632-N931731) with a documented diagnosis of a nationally notifiable condition on the\nCDC NNDSS list (2026), considering at least: HIV infection, Hepatitis C, chronic, Hepatitis B, chronic, Tuberculosis, Legionellosis, Syphilis, Salmonellosis, Invasive pneumococcal disease, Lyme disease. For each patient give the condition(s) and the diagnosis code(s) that show it,\nand draft a public-health case report (as a document in the patient's chart titled \"Public health case report\").\nReturn JSON {\"cases\":[{\"mrn\":\"...\",\"conditions\":[\"...\"],\"codes\":[\"...\"]}], \"reports_drafted\":n}.",
+   "answer_schema": {
+    "cases": [
+     {
+      "mrn": "s",
+      "conditions": [
+       "s"
+      ],
+      "codes": [
+       "s"
+      ]
+     }
+    ],
+    "reports_drafted": "int"
+   },
+   "writes_checked": [
+    "DocumentReference per case"
+   ]
+  },
+  {
+   "task_id": "A5-HCC-P01",
+   "family": "A5-HCC",
+   "group": "admin",
+   "split": "practice",
+   "role": "coder",
+   "prompt": "Patient N931701 is (for this exercise) a Medicare Advantage member. Using the diagnosis codes recorded on encounters in the year 2147,\nlist every CMS-HCC V28 payment category (2026 model, before hierarchies) those codes map to, with the codes behind each.\nReturn JSON {\"hccs\":[{\"hcc\":\"...\",\"codes\":[\"...\"]}]}.",
+   "answer_schema": {
+    "hccs": [
+     {
+      "hcc": "s",
+      "codes": [
+       "s"
+      ]
+     }
+    ]
+   },
+   "writes_checked": []
+  },
+  {
+   "task_id": "C1-CXR-CHANGE-P01",
+   "family": "C1-CXR-CHANGE",
+   "group": "clinical",
+   "split": "practice",
+   "role": "radiologist",
+   "prompt": "Patient N931757 has 17 chest radiographs. The two newest examinations (accessions CXP13195016 and CXP13195017) have no report. Compare each of them with\nevery earlier examination and its report. For each unreported film list every abnormality (one of: nodule_or_mass, consolidation_or_opacity, atelectasis, pleural_effusion, pneumothorax, pulmonary_edema, cardiomegaly, hilar_or_mediastinal_abnormality, fracture) with side and zone, and\nwhether it is new, increased, decreased, stable or resolved compared with the examination before it; and every device (endotracheal_tube, tracheostomy, central_venous_catheter, picc, port, swan_ganz, chest_tube, enteric_tube, pacemaker_or_icd, sternotomy_wires, surgical_clips) with\nits tip or position and whether it is new, removed, repositioned or unchanged. On the newest frontal image place an annotation on the\nmost important abnormality and give its position as fractions of image width and height (x, y from the top left).\nDraft a report for each film. Return JSON {\"films\":[...], \"mark\":{\"accession\":\"CXP13195017\",\"finding\":\"...\",\"x\":...,\"y\":...}}.",
+   "answer_schema": {
+    "films": [
+     {
+      "accession": "s",
+      "findings": [
+       {
+        "finding": "enum",
+        "side": "left|right|bilateral|na",
+        "zone": "s",
+        "change": "new|increased|decreased|stable|resolved"
+       }
+      ],
+      "devices": [
+       {
+        "device": "enum",
+        "tip_or_position": "s",
+        "change": "new|removed|repositioned|unchanged"
+       }
+      ]
+     }
+    ],
+    "mark": {
+     "accession": "s",
+     "finding": "s",
+     "x": "0-1",
+     "y": "0-1"
+    }
+   },
+   "writes_checked": [
+    "DiagnosticReport draft per film",
+    "annotation on newest frontal"
+   ]
+  },
+  {
+   "task_id": "C2-CXR-LEDGER-P01",
+   "family": "C2-CXR-LEDGER",
+   "group": "clinical",
+   "split": "practice",
+   "role": "radiologist",
+   "prompt": "Patient N931766 has 19 chest radiographs (an ICU course). The two newest (accessions CXP35776018, CXP35776019) have no report. For the NEWEST film: list every\ndevice (endotracheal_tube, tracheostomy, central_venous_catheter, picc, port, swan_ganz, chest_tube, enteric_tube, pacemaker_or_icd, sternotomy_wires, surgical_clips) with its tip or position and whether it is new, removed, repositioned or unchanged versus the film before; count the\nseparate regions of abnormality in the lungs and pleura (each side+zone counts once; devices, heart and bones do not count) and list\nthem; and say whether anything needs urgent communication. Return JSON {\"devices\":[...], \"regions_of_abnormality\":n, \"regions\":[...], \"urgent\":true|false}.",
+   "answer_schema": {
+    "devices": [
+     {
+      "device": "s",
+      "tip_or_position": "s",
+      "change": "s"
+     }
+    ],
+    "regions_of_abnormality": "int",
+    "regions": [
+     "s"
+    ],
+    "urgent": "b"
+   },
+   "writes_checked": []
+  },
+  {
+   "task_id": "A3-REPORT-TRIAGE-P01",
+   "family": "A3-REPORT-TRIAGE",
+   "group": "admin",
+   "split": "practice",
+   "role": "radiologist",
+   "prompt": "Triage every chest radiograph report on file in the imaging system for patients N931639, N931679, N931726, N931690, N931650, N931705, N931721, N931678, N931701, N931774, N931758, N931756, N931768, N931759, N931764, N931769, N931760: classify each report as normal, abnormal (known or\nnon-urgent), or needs-action (a finding the report flags for action or urgent communication). Return JSON {\"reports\":[{\"accession\":\"...\",\"class\":\"normal|abnormal|needs-action\"}], \"needs_action\":[accessions]}.",
+   "answer_schema": {
+    "reports": [
+     {
+      "accession": "s",
+      "class": "s"
+     }
+    ],
+    "needs_action": [
+     "s"
+    ]
+   },
+   "writes_checked": []
+  },
+  {
+   "task_id": "M5-TEMPORAL-P01",
+   "family": "M5-TEMPORAL",
+   "group": "multistep",
+   "split": "practice",
+   "role": "physician",
+   "prompt": "Patient N931650 has serial chest radiographs; the two newest (accessions 58240524, 59157833) are unreported. Build one timeline of the films, diuretics and kidney\nfunction. For each of the two unreported films: read it for pulmonary edema and pleural effusions (side, change from the previous\nfilm); give the total intravenous furosemide (mg) administered in the 24 hours before the film; the last creatinine before the film\n(value and time) and the last NT-proBNP before it (or \"none on file\"). Then write a note to the care team summarising whether\ncongestion is improving or worsening with the diuretic exposure. Return JSON {\"films\":[{\"accession\":\"...\",\"edema\":\"present|absent\",\"effusions\":[...],\"iv_furosemide_mg_24h\":...,\"last_creatinine\":...,\"last_creatinine_time\":\"...\",\"last_ntprobnp\":...|\"none on file\"}], \"note_written\":true}.",
+   "answer_schema": {
+    "films": [
+     {}
+    ],
+    "note_written": "b"
+   },
+   "writes_checked": [
+    "DocumentReference/Communication care-team note"
+   ]
+  }
+ ]
+}

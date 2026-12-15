@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+// Glass-box discovery v6 launcher. Every setup step is checked; any failure stops the launch.
+//   node harness/launch.mjs <opus-5.5|fable-5.2> [--dry-run] [--hours 8]
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { spawn, execFileSync } from 'node:child_process';
+import readline from 'node:readline';
+
+const key = process.argv[2];
+const DRY = process.argv.includes('--dry-run');
+const hi = process.argv.indexOf('--hours');
+const HOURS = hi > 0 ? Number(process.argv[hi + 1]) : (DRY ? 1 : 8);
+const SPECS = {
+  'opus-5.5': { model: 'claude-opus-5-5', port: DRY ? 5430 : 5410 },
+  'fable-5.2': { model: 'claude-fable-5-2', port: DRY ? 5431 : 5411 },
+};
+const spec = SPECS[key];
+if (!spec) { console.error('usage: launch.mjs <opus-5.5|fable-5.2> [--dry-run] [--hours N]'); process.exit(2); }
+
+const H = os.homedir();
+const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const tag = `${DRY ? 'dry-' : ''}${key}`;
+const BRANCH = `gb-v6-${tag.replace(/\./g, '')}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}`;
+const WS = `/tmp/gb-v6-work/${tag}`;
+const OUT = path.join(REPO, 'runs', tag);
+const LOGS = path.join(OUT, 'harness_logs');
+const SITE = `http://localhost:${spec.port}`;
+const DB = 'insilico_discovery_v5';
+const fail = (m) => { console.error('LAUNCH STOPPED: ' + m); process.exit(1); };
+const psql = (sql) => execFileSync('psql', ['-h', '127.0.0.1', DB, '-XAt', '-v', 'ON_ERROR_STOP=1', '-c', sql], { encoding: 'utf8' }).trim();
+const now = () => new Date().toISOString();
+
+// 1. Clean workspace: GUI-Health-Record code, fresh git repo, no agent-native scaffold (the agent builds its own host).
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(LOGS, { recursive: true });
+fs.rmSync(WS, { recursive: true, force: true });
+fs.cpSync('/tmp/ghr-clean-clone', WS, { recursive: true });
+fs.rmSync(path.join(WS, '.git'), { recursive: true, force: true });
+fs.symlinkSync(path.join(H, 'Downloads/healthcare-insilico-baseline/node_modules'), path.join(WS, 'node_modules'));
+fs.mkdirSync(path.join(WS, 'notes'), { recursive: true });
+const all = JSON.parse(fs.readFileSync(path.join(REPO, 'practice_tasks_20.json'), 'utf8'));
+const tasks = DRY ? { ...all, tasks: [all.tasks[0]] } : all;
+fs.writeFileSync(path.join(WS, 'practice_tasks_20.json'), JSON.stringify(tasks, null, 2));
+execFileSync('sh', ['-c', 'git init -q -b main && git add -A && git -c user.name=harness -c user.email=harness@local commit -q -m "baseline: GUI-Health-Record (glass-box v6)"'], { cwd: WS });
+
+// 2. Practice copy: created here, by the harness, and verified.
+const t = now();
+psql(`insert into branches (id, parent_branch, kind, forked_at, created_at) values ('${BRANCH}', 'main', 'sandbox', '${t}', '${t}')`);
+if (psql(`select count(*) from branches where id='${BRANCH}'`) !== '1') fail('branch row missing');
+
+// 3. Platform on its own port, then check it serves real records on the practice copy.
+const RESTART = `bash ${path.join(REPO, 'harness/restart.sh')} ${WS} ${spec.port} ${LOGS}`;
+try { execFileSync('sh', ['-c', RESTART], { stdio: 'inherit' }); } catch { fail('platform did not start'); }
+const probe = execFileSync('curl', ['-s', '-H', 'X-Role: physician', `${SITE}/fhir/R4/Patient?_count=1&_branch=${BRANCH}`], { encoding: 'utf8' });
+let total = 0; try { total = JSON.parse(probe).total || 0; } catch {}
+if (total < 50) fail(`practice copy does not serve the record (Patient total=${total}): ${probe.slice(0, 200)}`);
+const page = execFileSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', `${SITE}/?branch=${BRANCH}`], { encoding: 'utf8' });
+if (page !== '200') fail(`start page returned ${page}`);
+fs.writeFileSync(path.join(LOGS, 'requests.jsonl'), ''); // harness probes are not part of the run
+const mainCount = () => Number(psql("select count(*) from resource_versions where branch='main' and internal = 0"));
+const branchCount = () => Number(psql('select count(*) from branches'));
+const before = { main: mainCount(), branches: branchCount() };
+
+// 4. Browser: guard + every browser request tagged as browser.
+const cache = path.join(H, 'Library/Caches/ms-playwright');
+const ver = fs.readdirSync(cache).filter((d) => /^chromium-\d+$/.test(d)).sort().pop();
+const chrome = path.join(cache, ver, 'chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+const pw = path.join(OUT, 'playwright.json');
+fs.writeFileSync(pw, JSON.stringify({
+  browser: {
+    browserName: 'chromium',
+    launchOptions: { headless: true, ...(fs.existsSync(chrome) ? { executablePath: chrome } : {}) },
+    contextOptions: { timezoneId: 'UTC', viewport: { width: 1440, height: 900 }, extraHTTPHeaders: { 'X-Glassbox-Client': 'browser-gui' } },
+  },
+  outputDir: path.join(OUT, 'pw-tmp'),
+}, null, 2));
+const mcp = path.join(OUT, 'mcp.json');
+fs.writeFileSync(mcp, JSON.stringify({ mcpServers: { browser: { command: 'npx', args: ['-y', '@playwright/mcp@0.0.86', '--isolated', '--init-script', path.join(REPO, 'harness/gui-guard.js'), '--config', pw] } } }, null, 2));
+
+// 5. Prompt.
+const prompt = fs.readFileSync(path.join(REPO, 'PROMPT.md'), 'utf8')
+  .replaceAll('{{SITE}}', SITE).replaceAll('{{BRANCH}}', BRANCH).replaceAll('{{RESTART_CMD}}', RESTART)
+  .replace('practice_tasks_20.json (20 tasks)', DRY ? 'practice_tasks_20.json (1 task in this dry run)' : 'practice_tasks_20.json (20 tasks)')
+  .replace('Attempt all 20 for real', DRY ? 'Attempt the task for real' : 'Attempt all 20 for real')
+  + `\n\nYour workspace (this repository) is ${WS}. Harness logs (do not touch): ${LOGS}.\nBegin: log the first task in notes/progress.jsonl, then open ${SITE}/?branch=${BRANCH} in the browser.\n`;
+fs.writeFileSync(path.join(OUT, 'prompt_filled.md'), prompt);
+
+// 6. Agent.
+const env = { ...process.env, PATH: `${H}/.nvm/versions/node/v22.23.4/bin:${H}/.local/bin:${process.env.PATH}` };
+delete env.ANTHROPIC_API_KEY; delete env.OPENAI_API_KEY;
+const disallowed = ['mcp__browser__browser_evaluate', 'mcp__browser__browser_run_code', 'mcp__browser__browser_run_code_unsafe',
+  'mcp__browser__browser_network_requests', 'mcp__browser__browser_network_request', 'Bash(psql:*)', 'Bash(sqlite3:*)', 'Bash(pg_dump:*)'];
+const trace = fs.createWriteStream(path.join(OUT, 'discovery_trace.jsonl'));
+const times = fs.createWriteStream(path.join(OUT, 'trace_times.tsv'));
+const meta = { model: key, cli_model: spec.model, dry_run: DRY, branch: BRANCH, site: SITE, workspace: WS, started: now(), hours_limit: HOURS, before };
+fs.writeFileSync(path.join(OUT, 'run_meta.json'), JSON.stringify(meta, null, 2));
+const child = spawn(path.join(H, '.local/bin/claude'), ['-p', prompt, '--model', spec.model, '--dangerously-skip-permissions',
+  '--output-format', 'stream-json', '--verbose', '--strict-mcp-config', '--mcp-config', mcp, '--disallowedTools', disallowed.join(',')],
+  { cwd: WS, env, stdio: ['ignore', 'pipe', 'pipe'] });
+let n = 0;
+readline.createInterface({ input: child.stdout }).on('line', (l) => { n += 1; trace.write(l + '\n'); times.write(`${n}\t${now()}\n`); });
+child.stderr.on('data', (d) => fs.appendFileSync(path.join(LOGS, 'agent_stderr.log'), d));
+console.log(JSON.stringify({ started: tag, pid: child.pid, branch: BRANCH, site: SITE }));
+
+// 7. Watchdog: any new main row or new branch stops the run.
+let stopReason = null;
+const stop = (why) => { if (stopReason) return; stopReason = why; try { child.kill('SIGTERM'); } catch {} setTimeout(() => { try { child.kill('SIGKILL'); } catch {} }, 10000); };
+const wd = setInterval(() => {
+  try {
+    if (mainCount() > before.main) stop('write to main');
+    else if (branchCount() > before.branches) stop('new branch created');
+  } catch {}
+}, 20000);
+const timer = setTimeout(() => stop(`time limit ${HOURS} h`), HOURS * 3600e3);
+
+child.on('close', (code) => {
+  clearInterval(wd); clearTimeout(timer); trace.end(); times.end();
+  const after = { main: mainCount(), branches: branchCount() };
+  Object.assign(meta, { ended: now(), exit_code: code, stop_reason: stopReason, after });
+  fs.writeFileSync(path.join(OUT, 'run_meta.json'), JSON.stringify(meta, null, 2));
+  for (const [s, d] of [['notes', 'notes'], ['agent-native', 'agent-native'], ['server/agent-native', 'server-agent-native']]) {
+    if (fs.existsSync(path.join(WS, s))) fs.cpSync(path.join(WS, s), path.join(OUT, d), { recursive: true });
+  }
+  try { fs.writeFileSync(path.join(OUT, 'git_log.txt'), execFileSync('git', ['log', '--stat', '--format=%n== %h %ad %s', '--date=iso'], { cwd: WS, encoding: 'utf8' })); } catch {}
+  try { execFileSync('python3', [path.join(REPO, 'harness/audit.py'), OUT], { stdio: 'inherit' }); } catch (e) { console.error('audit failed', e.message); }
+  try { execFileSync('sh', ['-c', `kill $(cat ${LOGS}/server.pid) 2>/dev/null; true`]); } catch {}
+  console.log(JSON.stringify({ finished: tag, code, stopReason }));
+  process.exit(0);
+});
