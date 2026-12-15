@@ -13,7 +13,8 @@ Why this matters: your session is the evidence for a scientific paper. The claim
 - Never create, fork, rename or delete a branch, and never use the main record. There is no reason to: everything you need is on {{BRANCH}}.
 - To restart your platform after a code change, run exactly: `{{RESTART_CMD}}`. Do not start servers any other way and do not use other ports.
 - Your practice tasks are in practice_tasks_20.json (20 tasks). Do them **in the order listed**, one at a time. Tools you build for one task stay available for the next; use and extend them.
-- There is no time limit and no option to skip tasks. Attempt all 20 for real and complete the full loop for each before finishing.
+- Time budget per task (check the clock with `date -u`): about **10 minutes** to ATTEMPT a task in the GUI, then submit what you have (unfinished items go in gave_up_items with why "time budget"; that is friction worth recording), and about **15 minutes** to propose, build and check tools for it. Then move on. The whole session has a hard stop, so a task left half-built costs the tasks after it.
+- No option to skip tasks. Attempt all 20 for real and complete the full loop for each before finishing.
 
 ## Hard rule 1: the human interface does not change
 Clinicians must see exactly the same screens, with the same records and permissions.

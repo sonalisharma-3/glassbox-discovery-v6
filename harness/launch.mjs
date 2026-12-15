@@ -10,7 +10,7 @@ import readline from 'node:readline';
 const key = process.argv[2];
 const DRY = process.argv.includes('--dry-run');
 const hi = process.argv.indexOf('--hours');
-const HOURS = hi > 0 ? Number(process.argv[hi + 1]) : (DRY ? 1 : 8);
+const HOURS = hi > 0 ? Number(process.argv[hi + 1]) : (DRY ? 1 : 12);
 const SPECS = {
   'opus-5.5': { model: 'claude-opus-5-5', port: DRY ? 5430 : 5410 },
   'fable-5.2': { model: 'claude-fable-5-2', port: DRY ? 5431 : 5411 },
@@ -58,8 +58,9 @@ if (total < 50) fail(`practice copy does not serve the record (Patient total=${t
 const page = execFileSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', `${SITE}/?branch=${BRANCH}`], { encoding: 'utf8' });
 if (page !== '200') fail(`start page returned ${page}`);
 fs.writeFileSync(path.join(LOGS, 'requests.jsonl'), ''); // harness probes are not part of the run
-const mainCount = () => Number(psql("select count(*) from resource_versions where branch='main' and internal = 0"));
-const branchCount = () => Number(psql('select count(*) from branches'));
+const mainCount = () => Number(psql("select count(*) from resource_versions where branch='main' and internal = 0 and resource_type not in ('AuditEvent','SignInLog','TraceStep')"));
+// branches made by anything but a harness launch (gb-v6-*) count as a violation
+const branchCount = () => Number(psql("select count(*) from branches where id not like 'gb-v6-%'"));
 const before = { main: mainCount(), branches: branchCount() };
 
 // 4. Browser: guard + every browser request tagged as browser.

@@ -8,7 +8,7 @@ each on its own harness-created practice copy, then build an agent-native tool l
 
 | Run | Audit | Answers | Task windows clean | Browser actions | Friction exp / pred | Tools | Tests | Main writes | Minutes | Ended by |
 |---|---|---|---|---|---|---|---|---|---|---|
-| (no runs yet) |
+| fable-5.2 (dry run) | FAIL: branches_created | 1/1 (0 complete, 1 partial, 0 gave up) | 1/1 | 187 | 15 / 4 | 5 (5 read-only) | 31 pass / 0 fail | 0 | 23 | new branch created |
 
 A task window is clean when, between the task's start line in `notes/progress.jsonl` and its answer, the agent used the browser,
 read no platform code, and sent no non-browser request to the platform (from the server's own request log).

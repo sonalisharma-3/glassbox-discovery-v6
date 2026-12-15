@@ -1,0 +1,21 @@
+{
+  "model": "fable-5.2",
+  "cli_model": "claude-fable-5-2",
+  "dry_run": true,
+  "branch": "gb-v6-dry-fable-52-202612150049",
+  "site": "http://localhost:5431",
+  "workspace": "/tmp/gb-v6-work/dry-fable-5.2",
+  "started": "2026-12-15T00:49:24.900Z",
+  "hours_limit": 1,
+  "before": {
+    "main": 932941,
+    "branches": 8497
+  },
+  "ended": "2026-12-15T01:12:25.911Z",
+  "exit_code": 143,
+  "stop_reason": "new branch created",
+  "after": {
+    "main": 932941,
+    "branches": 8499
+  }
+}
