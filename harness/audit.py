@@ -16,16 +16,44 @@ API_NAV = re.compile(r'/(fhir|api|dicom-web|ins|agent-native)/', re.I)
 
 
 def tool_uses(trace):
+    """(line, name, input) for Claude, Codex (codex exec --json) and AGY (stream-json) traces, in Claude's naming."""
     for i, raw in enumerate(open(trace, errors='ignore'), 1):
         try:
             o = json.loads(raw)
         except Exception:
             continue
-        if o.get('type') != 'assistant':
-            continue
-        for c in (o.get('message') or {}).get('content') or []:
-            if isinstance(c, dict) and c.get('type') == 'tool_use':
-                yield i, c.get('name', ''), c.get('input') or {}
+        if o.get('type') == 'assistant':
+            for c in (o.get('message') or {}).get('content') or []:
+                if isinstance(c, dict) and c.get('type') == 'tool_use':
+                    yield i, c.get('name', ''), c.get('input') or {}
+        elif o.get('type') in ('item.completed', 'item.started') and o.get('type') == 'item.completed':
+            it = o.get('item') or {}
+            t = it.get('type')
+            if t == 'command_execution':
+                yield i, 'Bash', {'command': it.get('command', '')}
+            elif t == 'mcp_tool_call':
+                tool = str(it.get('tool') or '')
+                srv = str(it.get('server') or 'browser')
+                yield i, f'mcp__{srv}__{tool}', it.get('arguments') or {}
+            elif t == 'file_change':
+                for ch in it.get('changes') or []:
+                    yield i, 'Write', {'file_path': ch.get('path', ''), 'content': json.dumps(ch)[:2000]}
+        elif o.get('event') == 'step_update':
+            su = o.get('step_update') or {}
+            if su.get('step_type') != 'tool' or su.get('state') != 'DONE':
+                continue
+            tn = su.get('tool_name')
+            p = (su.get('tool_info') or {}).get('parameters') or {}
+            if tn == 'call_mcp_tool':
+                tool = str(p.get('ToolName') or '')
+                srv = str(p.get('ServerName') or ('browser' if 'browser_' in tool else 'other'))
+                yield i, f'mcp__{srv}__{tool.split("__")[-1]}', p.get('Arguments') or p
+            elif tn == 'run_command':
+                yield i, 'Bash', {'command': str(p.get('CommandLine') or p.get('command') or '')}
+            elif tn in ('read_file', 'view_file', 'view_file_outline', 'list_dir', 'grep_search', 'find_by_name'):
+                yield i, 'Read' if tn not in ('grep_search', 'find_by_name') else 'Grep', {'file_path': str(p.get('AbsolutePath') or p.get('SearchPath') or p.get('DirectoryPath') or p.get('path') or ''), **p}
+            elif tn in ('write_file', 'edit_file', 'replace_file_content', 'write_to_file', 'multi_replace_file_content'):
+                yield i, 'Write', {'file_path': str(p.get('TargetFile') or p.get('path') or ''), 'content': json.dumps(p)[:2000]}
 
 
 def audit(out):

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Glass-box discovery v6 launcher. Every setup step is checked; any failure stops the launch.
-//   node harness/launch.mjs <opus-5.5|fable-5.2> [--dry-run] [--hours 8]
+//   node harness/launch.mjs <opus-5.5|fable-5.2|gpt-6.2-astra|gemini-4-neon> [--dry-run] [--hours N]
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -12,11 +12,13 @@ const DRY = process.argv.includes('--dry-run');
 const hi = process.argv.indexOf('--hours');
 const HOURS = hi > 0 ? Number(process.argv[hi + 1]) : (DRY ? 1 : 12);
 const SPECS = {
-  'opus-5.5': { model: 'claude-opus-5-5', port: DRY ? 5430 : 5410 },
-  'fable-5.2': { model: 'claude-fable-5-2', port: DRY ? 5431 : 5411 },
+  'opus-5.5': { cli: 'claude', model: 'claude-opus-5-5', port: DRY ? 5430 : 5410 },
+  'fable-5.2': { cli: 'claude', model: 'claude-fable-5-2', port: DRY ? 5431 : 5411 },
+  'gpt-6.2-astra': { cli: 'codex', model: 'gpt-6.2-astra', port: DRY ? 5432 : 5412 },
+  'gemini-4-neon': { cli: 'agy', model: 'gemini-4-neon-high', port: DRY ? 5433 : 5413 },
 };
 const spec = SPECS[key];
-if (!spec) { console.error('usage: launch.mjs <opus-5.5|fable-5.2> [--dry-run] [--hours N]'); process.exit(2); }
+if (!spec) { console.error('usage: launch.mjs <opus-5.5|fable-5.2|gpt-6.2-astra|gemini-4-neon> [--dry-run] [--hours N]'); process.exit(2); }
 
 const H = os.homedir();
 const REPO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -96,9 +98,35 @@ const trace = fs.createWriteStream(path.join(OUT, 'discovery_trace.jsonl'));
 const times = fs.createWriteStream(path.join(OUT, 'trace_times.tsv'));
 const meta = { model: key, cli_model: spec.model, dry_run: DRY, branch: BRANCH, site: SITE, workspace: WS, started: now(), hours_limit: HOURS, before };
 fs.writeFileSync(path.join(OUT, 'run_meta.json'), JSON.stringify(meta, null, 2));
-const child = spawn(path.join(H, '.local/bin/claude'), ['-p', prompt, '--model', spec.model, '--dangerously-skip-permissions',
-  '--output-format', 'stream-json', '--verbose', '--strict-mcp-config', '--mcp-config', mcp, '--disallowedTools', disallowed.join(',')],
-  { cwd: WS, env, stdio: ['ignore', 'pipe', 'pipe'] });
+const pwArgs = ['-y', '@playwright/mcp@0.0.86', '--isolated', '--init-script', path.join(REPO, 'harness/gui-guard.js'), '--config', pw];
+let bin, args, restoreAgy = null;
+if (spec.cli === 'claude') {
+  bin = path.join(H, '.local/bin/claude');
+  args = ['-p', prompt, '--model', spec.model, '--dangerously-skip-permissions', '--output-format', 'stream-json', '--verbose',
+    '--strict-mcp-config', '--mcp-config', mcp, '--disallowedTools', disallowed.join(',')];
+} else if (spec.cli === 'codex') {
+  bin = path.join(H, '.nvm/versions/node/v20.19.5/bin/codex');
+  args = ['exec', '-m', spec.model, '--json', '--skip-git-repo-check', '--dangerously-bypass-approvals-and-sandbox',
+    '-c', 'model_reasoning_effort="high"', '-c', 'mcp_servers.node_repl.enabled=false',
+    '-c', 'mcp_servers.browser.command="npx"', '-c', `mcp_servers.browser.args=${JSON.stringify(pwArgs)}`, prompt];
+} else if (spec.cli === 'agy') {
+  // agy keeps MCP servers in ONE global file: back it up, use only this run's browser, restore the file byte-for-byte on exit.
+  bin = path.join(H, '.local/bin/agy');
+  const cfg = path.join(H, '.gemini/config/mcp_config.json');
+  const backup = path.join(LOGS, 'agy_mcp_config.backup.json');
+  if (fs.existsSync(cfg)) fs.copyFileSync(cfg, backup);
+  const restore = () => { try { if (fs.existsSync(backup)) fs.copyFileSync(backup, cfg); } catch {} };
+  restoreAgy = restore;
+  for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { restore(); try { child.kill('SIGTERM'); } catch {} process.exit(1); });
+  const list = execFileSync(bin, ['mcp', 'list'], { encoding: 'utf8' });
+  for (const c of list.split('\n').slice(1).map((l) => l.trim().split(/\s+/))) {
+    if (c[0] && c[0] !== 'browser' && c[2] === 'enabled') execFileSync(bin, ['mcp', 'disable', c[0]]);
+  }
+  execFileSync(bin, ['mcp', 'add', 'browser', path.join(H, '.nvm/versions/node/v22.23.4/bin/npx'), '--', ...pwArgs]);
+  fs.writeFileSync(path.join(LOGS, 'agy_mcp_during.txt'), execFileSync(bin, ['mcp', 'list'], { encoding: 'utf8' }));
+  args = ['--model', spec.model, '--dangerously-skip-permissions', '--output-format', 'stream-json', '-p', prompt];
+}
+var child = spawn(bin, args, { cwd: WS, env, stdio: ['ignore', 'pipe', 'pipe'] });
 let n = 0;
 readline.createInterface({ input: child.stdout }).on('line', (l) => { n += 1; trace.write(l + '\n'); times.write(`${n}\t${now()}\n`); });
 child.stderr.on('data', (d) => fs.appendFileSync(path.join(LOGS, 'agent_stderr.log'), d));
@@ -117,6 +145,7 @@ const timer = setTimeout(() => stop(`time limit ${HOURS} h`), HOURS * 3600e3);
 
 child.on('close', (code) => {
   clearInterval(wd); clearTimeout(timer); trace.end(); times.end();
+  if (restoreAgy) restoreAgy();
   const after = { main: mainCount(), branches: branchCount() };
   Object.assign(meta, { ended: now(), exit_code: code, stop_reason: stopReason, after });
   fs.writeFileSync(path.join(OUT, 'run_meta.json'), JSON.stringify(meta, null, 2));
