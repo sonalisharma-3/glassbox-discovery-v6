@@ -1,0 +1,6 @@
+[
+  {"run": "opus-5.5", "task": "C6-STAGING-P01", "check": "own_tool_or_api_calls", "count": 1,
+   "reason": "GET /agent-native/info (the agent's own tool list, no patient data) by curl at 01:33:26.724Z, the same second the task start was logged: the last step of the previous task's build. Excused by the study owner on 2026-12-15."},
+  {"run": "dry-fable-5.2", "task": null, "check": "branches_created", "count": 2,
+   "reason": "The two branches were created by the harness launching the full opus-5.5 and fable-5.2 runs while the dry run was still going, not by the agent. Excused by the study owner on 2026-12-15."}
+]

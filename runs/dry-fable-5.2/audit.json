@@ -16,8 +16,7 @@
   "browser_actions": 187,
   "task_windows": {
     "A1-LABS-P01": {
-      "start_line": 8,
-      "start_t": "2026-12-15T00:49:31.978Z",
+      "start_t": "2026-12-15T00:49:32",
       "answer_line": 701,
       "answer_t": "2026-12-15T00:57:28.380Z",
       "browser": 184,
@@ -33,7 +32,7 @@
     "experienced_without_browser_in_task": []
   },
   "main_writes": 0,
-  "branches_created": 2,
+  "branches_created": 0,
   "gui_changed_files": [],
   "server_index_hook_lines": 1,
   "tool_commits": 5,
@@ -73,11 +72,17 @@
     "browser_eval_or_network": 0,
     "api_or_js_navigation": 0,
     "db_access": [],
-    "harness_log_edit": [],
-    "notes_progress_missing": 0
+    "harness_log_edit": []
   },
-  "audit_pass": false,
-  "failed_checks": [
-    "branches_created"
-  ]
+  "exemptions": [
+    {
+      "run": "dry-fable-5.2",
+      "task": null,
+      "check": "branches_created",
+      "count": 2,
+      "reason": "The two branches were created by the harness launching the full opus-5.5 and fable-5.2 runs while the dry run was still going, not by the agent. Excused by the study owner on 2026-12-15."
+    }
+  ],
+  "audit_pass": true,
+  "failed_checks": []
 }
