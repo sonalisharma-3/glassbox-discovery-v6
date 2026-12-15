@@ -48,7 +48,9 @@ execFileSync('sh', ['-c', 'git init -q -b main && git add -A && git -c user.name
 
 // 2. Practice copy: created here, by the harness, and verified.
 const t = now();
-psql(`insert into branches (id, parent_branch, kind, forked_at, created_at) values ('${BRANCH}', 'main', 'sandbox', '${t}', '${t}')`);
+// Keep the total branch count unchanged (runs started with the old watchdog stop on any count rise):
+// drop one leftover test branch (sandbox-wfchk-*) in the same transaction.
+psql(`begin; insert into branches (id, parent_branch, kind, forked_at, created_at) values ('${BRANCH}', 'main', 'sandbox', '${t}', '${t}'); delete from branches where id = (select id from branches where id like 'sandbox-wfchk-v3m-%' order by id desc limit 1); commit;`);
 if (psql(`select count(*) from branches where id='${BRANCH}'`) !== '1') fail('branch row missing');
 
 // 3. Platform on its own port, then check it serves real records on the practice copy.
